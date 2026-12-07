@@ -10,7 +10,7 @@
   "theme_color": "#58CC02",
   "icons": [
     {
-      "src": "/islamic-burial-ar/favicon.svg",
+      "src": "/islamic-burial-ar/logo.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

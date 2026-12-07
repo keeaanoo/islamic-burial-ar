@@ -35,19 +35,16 @@ export default function LandingPage() {
     <div className="min-h-screen bg-white text-[#3C3C3C] flex flex-col">
       {/* Header */}
       <header className="border-b-2 border-[#E5E5E5] bg-white">
-        <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+        <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-center gap-10">
           <div className="flex items-center gap-2.5 font-extrabold text-lg">
-            <span className="w-9 h-9 rounded-xl bg-[#58CC02] border-b-4 border-[#46A302] text-white flex items-center justify-center font-black">
-              IB
-            </span>
+            <img
+              src={`${import.meta.env.BASE_URL}logo.svg`}
+              alt="Islamic Burial AR"
+              className="w-9 h-9 object-contain"
+            />
             <span>Islamic Burial AR</span>
           </div>
-          <button
-            onClick={() => navigate('/home')}
-            className="btn-duo-primary px-4 py-2 rounded-xl text-sm font-bold cursor-pointer"
-          >
-            Mulai Belajar
-          </button>
+
         </div>
       </header>
 

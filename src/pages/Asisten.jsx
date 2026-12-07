@@ -8,7 +8,7 @@ export default function Asisten() {
       <div className="space-y-6">
         <div className="space-y-2">
           <span className="inline-block px-3 py-1 rounded-full bg-[#1CB0F6]/15 text-[#1CB0F6] text-xs font-extrabold uppercase">
-            Fase 3 • Arsitektur Asisten AI
+            AI AI AI
           </span>
           <h1 className="text-2xl md:text-3xl font-black">Asisten Belajar AI</h1>
           <p className="text-sm md:text-base text-[#777777]">

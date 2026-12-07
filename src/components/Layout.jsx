@@ -47,9 +47,11 @@ export default function Layout({ children, maxWidth = 'max-w-5xl' }) {
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-[#E5E5E5]">
         <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
           <Link to="/home" className="flex items-center gap-2.5 font-extrabold text-lg tracking-tight text-[#3C3C3C] whitespace-nowrap shrink-0">
-            <span className="w-9 h-9 rounded-xl bg-[#58CC02] border-b-4 border-[#46A302] text-white flex items-center justify-center text-base font-black">
-              IB
-            </span>
+            <img
+              src={`${import.meta.env.BASE_URL}logo.svg`}
+              alt="Islamic Burial AR"
+              className="w-9 h-9 rounded-lg object-contain"
+            />
             <span className="hidden sm:inline">Islamic Burial AR</span>
           </Link>
 
