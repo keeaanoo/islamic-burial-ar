@@ -157,21 +157,21 @@ export default function Home() {
                 <Link
                   key={card.to}
                   to={card.to}
-                  className="bg-white border-2 border-[#E5E5E5] hover:border-[#58CC02] rounded-2xl p-5 flex items-start gap-4 transition-colors"
+                  className="h-full min-h-[104px] bg-white border-2 border-[#E5E5E5] hover:border-[#58CC02] rounded-2xl p-5 flex items-center gap-4 transition-colors"
                 >
                   <div className={`w-12 h-12 rounded-2xl shrink-0 flex items-center justify-center ${card.color}`}>
                     <Icon className="w-6 h-6" />
                   </div>
-                  <div className="space-y-1 flex-1">
+                  <div className="space-y-1 flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-extrabold text-base text-[#3C3C3C]">{card.title}</h3>
+                      <h3 className="font-extrabold text-base text-[#3C3C3C] truncate">{card.title}</h3>
                       {card.badge && (
-                        <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#58CC02]/15 text-[#46A302]">
+                        <span className="shrink-0 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#58CC02]/15 text-[#46A302]">
                           {card.badge}
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-[#777777]">{card.desc}</p>
+                    <p className="text-xs text-[#777777] line-clamp-2">{card.desc}</p>
                   </div>
                 </Link>
               )

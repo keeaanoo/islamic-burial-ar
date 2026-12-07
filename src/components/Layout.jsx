@@ -1,6 +1,6 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Home, BookOpen, Scan, HeartHandshake, Trophy, Bot } from 'lucide-react'
+import { Home, BookOpen, Scan, HeartHandshake, Trophy, Bot, ChevronDown, Menu } from 'lucide-react'
 
 const navItems = [
   { path: '/home', label: 'Beranda', icon: Home },
@@ -12,6 +12,18 @@ const navItems = [
 
 export default function Layout({ children, maxWidth = 'max-w-5xl' }) {
   const location = useLocation()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const dropdownRef = useRef(null)
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setMenuOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
 
   useEffect(() => {
     document.documentElement.classList.remove('a-fullscreen')
@@ -30,7 +42,7 @@ export default function Layout({ children, maxWidth = 'max-w-5xl' }) {
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#3C3C3C] flex flex-col pb-20 md:pb-0">
+    <div className="min-h-screen bg-white text-[#3C3C3C] flex flex-col pb-24 md:pb-0">
       {/* Desktop / Tablet Top Navbar */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-[#E5E5E5]">
         <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
@@ -41,37 +53,65 @@ export default function Layout({ children, maxWidth = 'max-w-5xl' }) {
             <span className="hidden sm:inline">Islamic Burial AR</span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-1" aria-label="Navigasi utama">
-            {navItems.map((item) => {
-              const Icon = item.icon
-              const active = isActive(item.path)
-              return (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-colors ${
-                    active
-                      ? 'bg-[#58CC02]/15 text-[#46A302] border-2 border-[#58CC02]/40'
-                      : 'text-[#777777] hover:bg-[#F7F7F7] hover:text-[#3C3C3C] border-2 border-transparent'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                  <span>{item.label}</span>
-                </Link>
-              )
-            })}
-            <Link
-              to="/asisten"
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-colors ${
-                location.pathname === '/asisten'
-                  ? 'bg-[#1CB0F6]/15 text-[#1CB0F6] border-2 border-[#1CB0F6]/40'
-                  : 'text-[#777777] hover:bg-[#F7F7F7] hover:text-[#3C3C3C] border-2 border-transparent'
-              }`}
+          {/* Desktop Retractable Dropdown Menu */}
+          <div className="hidden md:block relative" ref={dropdownRef}>
+            <button
+              onClick={() => setMenuOpen((prev) => !prev)}
+              className="btn-duo-secondary px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 cursor-pointer"
+              aria-expanded={menuOpen}
+              aria-haspopup="true"
             >
-              <Bot className="w-4 h-4" />
-              <span>Asisten</span>
-            </Link>
-          </nav>
+              <Menu className="w-4 h-4 text-[#3C3C3C]" />
+              <span>Menu</span>
+              <ChevronDown
+                className={`w-4 h-4 text-[#777777] transition-transform duration-200 ${
+                  menuOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            {menuOpen && (
+              <div
+                className="absolute right-0 mt-2 w-56 bg-white border-2 border-[#E5E5E5] rounded-2xl shadow-lg p-2 space-y-1 z-50"
+                role="menu"
+              >
+                {navItems.map((item) => {
+                  const Icon = item.icon
+                  const active = isActive(item.path)
+                  return (
+                    <Link
+                      key={item.path}
+                      to={item.path}
+                      onClick={() => setMenuOpen(false)}
+                      className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-bold transition-colors ${
+                        active
+                          ? 'bg-[#58CC02]/15 text-[#46A302]'
+                          : 'text-[#3C3C3C] hover:bg-[#F7F7F7]'
+                      }`}
+                      role="menuitem"
+                    >
+                      <Icon className="w-4 h-4 shrink-0" />
+                      <span>{item.label}</span>
+                    </Link>
+                  )
+                })}
+                <div className="border-t border-[#E5E5E5] my-1" />
+                <Link
+                  to="/asisten"
+                  onClick={() => setMenuOpen(false)}
+                  className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-bold transition-colors ${
+                    location.pathname === '/asisten'
+                      ? 'bg-[#1CB0F6]/15 text-[#1CB0F6]'
+                      : 'text-[#3C3C3C] hover:bg-[#F7F7F7]'
+                  }`}
+                  role="menuitem"
+                >
+                  <Bot className="w-4 h-4 shrink-0 text-[#1CB0F6]" />
+                  <span>Asisten</span>
+                </Link>
+              </div>
+            )}
+          </div>
 
           <Link
             to="/asisten"
@@ -88,12 +128,12 @@ export default function Layout({ children, maxWidth = 'max-w-5xl' }) {
         {children}
       </main>
 
-      {/* Mobile Bottom Navigation */}
+      {/* Mobile Floating Bottom Navigation */}
       <nav
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t-2 border-[#E5E5E5] px-2 py-1.5"
+        className="md:hidden fixed bottom-3 left-3 right-3 z-40 bg-white/95 backdrop-blur border-2 border-[#E5E5E5] rounded-2xl shadow-lg px-2 py-2"
         aria-label="Navigasi bawah"
       >
-        <div className="flex items-center justify-around">
+        <div className="flex items-center justify-around gap-1">
           {navItems.map((item) => {
             const Icon = item.icon
             const active = isActive(item.path)
@@ -101,12 +141,15 @@ export default function Layout({ children, maxWidth = 'max-w-5xl' }) {
               <Link
                 key={item.path}
                 to={item.path}
-                className={`flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-colors ${
-                  active ? 'text-[#46A302] bg-[#58CC02]/10' : 'text-[#777777]'
+                aria-label={item.label}
+                className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-extrabold transition-all ${
+                  active
+                    ? 'text-[#46A302] bg-[#58CC02]/15 px-3.5'
+                    : 'text-[#777777] hover:bg-[#F7F7F7]'
                 }`}
               >
-                <Icon className="w-5 h-5" />
-                <span>{item.label}</span>
+                <Icon className="w-5 h-5 shrink-0" />
+                {active && <span className="whitespace-nowrap">{item.label}</span>}
               </Link>
             )
           })}

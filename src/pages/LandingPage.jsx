@@ -82,7 +82,7 @@ export default function LandingPage() {
           </div>
 
           {/* Visual Preview Card */}
-          <div className="bg-[#F7F7F7] border-2 border-[#E5E5E5] rounded-3xl p-6 space-y-4">
+          {/* <div className="bg-[#F7F7F7] border-2 border-[#E5E5E5] rounded-3xl p-6 space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-extrabold uppercase tracking-wider text-[#777777]">
                 Pratinjau Pengalaman Belajar
@@ -120,7 +120,7 @@ export default function LandingPage() {
                 </div>
               </div>
             </div>
-          </div>
+          </div> */}
         </section>
 
         {/* Features Grid */}

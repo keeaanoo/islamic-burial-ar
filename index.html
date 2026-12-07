@@ -3,10 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#58CC02" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Islamic Burial AR" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
     <title>Islamic Burial AR</title>
+    <script>
+      (function (l) {
+        if (l.search[1] === 'p' && l.search[2] === '=') {
+          var decoded = l.search.slice(1).split('&').reduce(function (acc, item) {
+            var parts = item.split('=');
+            acc[parts[0]] = parts.slice(1).join('=').replace(/~and~/g, '&');
+            return acc;
+          }, {});
+          if (decoded.p !== undefined) {
+            window.history.replaceState(
+              null,
+              null,
+              l.pathname.slice(0, -1) + decoded.p + (decoded.q ? '?' + decoded.q : '') + l.hash
+            );
+          }
+        }
+      })(window.location);
+    </script>
   </head>
   <body>
     <div id="root"></div>

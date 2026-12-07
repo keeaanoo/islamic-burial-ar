@@ -218,56 +218,6 @@ export default function Materi() {
           <p className="text-sm md:text-base font-semibold text-[#3C3C3C]">{activeLesson.summary}</p>
         </div>
 
-        {/* Related Actions (AR, Doa, Quiz, Mark Complete) */}
-        <div className="flex flex-wrap gap-3">
-          <button
-            onClick={() => handleToggleComplete(activeLesson.id)}
-            className={`px-5 py-3 rounded-2xl text-sm font-extrabold flex items-center gap-2 cursor-pointer ${
-              isCompleted ? 'btn-duo-secondary text-[#46A302]' : 'btn-duo-primary'
-            }`}
-          >
-            {isCompleted ? (
-              <>
-                <CheckCircle2 className="w-5 h-5 text-[#58CC02]" />
-                <span>Sudah Selesai</span>
-              </>
-            ) : (
-              <>
-                <Circle className="w-5 h-5" />
-                <span>Tandai Selesai</span>
-              </>
-            )}
-          </button>
-
-          {activeLesson.relatedArStep !== null && (
-            <button
-              onClick={() => navigate('/guide')}
-              className="btn-duo-secondary px-4 py-3 rounded-2xl text-sm font-bold flex items-center gap-2 cursor-pointer"
-            >
-              <Scan className="w-4 h-4 text-[#1CB0F6]" />
-              <span>Lihat di AR</span>
-            </button>
-          )}
-
-          {activeLesson.relatedDoaId && (
-            <button
-              onClick={() => navigate('/doa')}
-              className="btn-duo-secondary px-4 py-3 rounded-2xl text-sm font-bold flex items-center gap-2 cursor-pointer"
-            >
-              <HeartHandshake className="w-4 h-4 text-[#CE82FF]" />
-              <span>Lihat Doa Terkait</span>
-            </button>
-          )}
-
-          <button
-            onClick={() => navigate('/kuis')}
-            className="btn-duo-secondary px-4 py-3 rounded-2xl text-sm font-bold flex items-center gap-2 cursor-pointer"
-          >
-            <Trophy className="w-4 h-4 text-[#FFB020]" />
-            <span>Uji Pemahaman</span>
-          </button>
-        </div>
-
         {/* Prev / Next Lesson */}
         <div className="pt-4 border-t-2 border-[#E5E5E5] flex items-center justify-between gap-3">
           {prevLesson ? (
@@ -283,14 +233,32 @@ export default function Materi() {
             <div />
           )}
 
-          {nextLesson && (
-            <Link
-              to={`/materi/${nextLesson.id}`}
-              className="btn-duo-primary px-5 py-2.5 rounded-xl text-sm font-extrabold flex items-center gap-1.5"
+          {nextLesson ? (
+            <button
+              onClick={() => {
+                if (!isCompleted) {
+                  handleToggleComplete(activeLesson.id)
+                }
+                navigate(`/materi/${nextLesson.id}`)
+              }}
+              className="btn-duo-primary px-5 py-2.5 rounded-xl text-sm font-extrabold flex items-center gap-1.5 cursor-pointer"
             >
               <span>Bab Selanjutnya</span>
               <ChevronRight className="w-4 h-4" />
-            </Link>
+            </button>
+          ) : (
+            <button
+              onClick={() => {
+                if (!isCompleted) {
+                  handleToggleComplete(activeLesson.id)
+                }
+                navigate('/kuis')
+              }}
+              className="btn-duo-primary px-5 py-2.5 rounded-xl text-sm font-extrabold flex items-center gap-2 cursor-pointer"
+            >
+              <Trophy className="w-4 h-4" />
+              <span>Uji Pemahaman</span>
+            </button>
           )}
         </div>
       </div>

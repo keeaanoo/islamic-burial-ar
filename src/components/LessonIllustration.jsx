@@ -89,7 +89,7 @@ export default function LessonIllustration({ lessonId }) {
           <span className="text-xs font-extrabold uppercase tracking-wide text-[#46A302]">
             Ilustrasi Visual: Penutupan & Gundukan Makam
           </span>
-          <span className="text-[11px] font-bold text-[#777777]">Alternatif Non-AR</span>
+          <span className="text-[11px] font-bold text-[#777777]"></span>
         </div>
         <svg viewBox="0 0 600 200" className="w-full h-auto rounded-xl bg-white border border-[#E5E5E5]" role="img" aria-label="Penutupan liang lahat dan gundukan makam setinggi satu jengkal">
           {/* Tanah dasar */}

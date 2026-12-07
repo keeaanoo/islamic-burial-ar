@@ -21,16 +21,16 @@ export default function Asisten() {
           <ShieldAlert className="w-6 h-6 text-[#D98200] shrink-0 mt-0.5" />
           <div className="space-y-1.5">
             <h2 className="font-extrabold text-sm text-[#3C3C3C]">
-              Konfigurasi Backend Diperlukan
+              Fitur masih dalam tahap pengembangan
             </h2>
             <p className="text-xs md:text-sm text-[#3C3C3C]/80 leading-relaxed">
-              Aplikasi ini berjalan sebagai frontend statis (Vite + GitHub Pages). Untuk menjaga keamanan API key dan akurasi jawaban keagamaan, layanan Asisten AI memerlukan endpoint backend/serverless tersendiri sebelum dapat digunakan secara langsung.
+              Mohon maaf, fitur Asisten AI masih dalam tahap pengembangan. Nantikan pembaruan selanjutnya!
             </p>
           </div>
         </div>
 
         {/* Architecture Overview */}
-        <div className="bg-white border-2 border-[#E5E5E5] rounded-2xl p-5 space-y-4">
+        {/* <div className="bg-white border-2 border-[#E5E5E5] rounded-2xl p-5 space-y-4">
           <div className="flex items-center gap-2.5">
             <div className="w-10 h-10 rounded-xl bg-[#1CB0F6]/15 text-[#1CB0F6] flex items-center justify-center">
               <Bot className="w-5 h-5" />
@@ -52,13 +52,13 @@ export default function Asisten() {
               <strong>Batasan Jawaban:</strong> Selalu menyertakan referensi bab terkait dan tidak mengarang dalil atau fatwa baru.
             </li>
           </ul>
-        </div>
+        </div> */}
 
         {/* Alternative Navigation */}
         <div className="bg-[#F7F7F7] border-2 border-[#E5E5E5] rounded-2xl p-5 space-y-3">
           <div className="flex items-center gap-2 font-extrabold text-sm">
             <Server className="w-4 h-4 text-[#777777]" />
-            <span>Sambil menunggu konfigurasi backend, Anda dapat belajar melalui:</span>
+            <span>Sambil fitur AI asisten, Anda dapat belajar melalui:</span>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
