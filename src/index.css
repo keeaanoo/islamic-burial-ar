@@ -63,8 +63,20 @@
 }
 
       :root {
+        --duo-primary: #58CC02;
+        --duo-primary-dark: #46A302;
+        --duo-text: #3C3C3C;
+        --duo-muted: #777777;
+        --duo-bg: #FFFFFF;
+        --duo-surface: #F7F7F7;
+        --duo-border: #E5E5E5;
+        --duo-success: #58A700;
+        --duo-error: #EA2B2B;
+        --duo-warning: #FFB020;
+        --duo-blue: #1CB0F6;
+        --duo-purple: #CE82FF;
         --background: oklch(1 0 0);
-        --foreground: oklch(0.145 0 0);
+        --foreground: #3C3C3C;
         --card: oklch(1 0 0);
         --card-foreground: oklch(0.145 0 0);
         --popover: oklch(1 0 0);
@@ -141,4 +153,34 @@
   html {
     @apply font-sans;
         }
+}
+
+@layer components {
+  .btn-duo-primary {
+    background-color: var(--duo-primary);
+    color: #ffffff;
+    border-bottom: 4px solid var(--duo-primary-dark);
+    transition: transform 150ms ease, background-color 150ms ease;
+  }
+  .btn-duo-primary:hover:not(:disabled) {
+    background-color: #61d804;
+  }
+  .btn-duo-primary:active:not(:disabled) {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+  }
+  .btn-duo-secondary {
+    background-color: #ffffff;
+    color: var(--duo-text);
+    border: 2px solid var(--duo-border);
+    border-bottom-width: 4px;
+    transition: transform 150ms ease, background-color 150ms ease;
+  }
+  .btn-duo-secondary:hover:not(:disabled) {
+    background-color: var(--duo-surface);
+  }
+  .btn-duo-secondary:active:not(:disabled) {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+  }
 }

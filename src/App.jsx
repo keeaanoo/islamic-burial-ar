@@ -1,4 +1,3 @@
-import React from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import Home from './pages/Home';
@@ -6,6 +5,9 @@ import AR from './pages/AR';
 import LandingPage from './pages/LandingPage';
 import Doa from './pages/Doa';
 import Guide from './pages/ARGuide';
+import Materi from './pages/Materi';
+import Kuis from './pages/Kuis';
+import Asisten from './pages/Asisten';
 
 
 const App = () => {
@@ -36,6 +38,26 @@ const App = () => {
         <Route
           path='/guide'
           element={<Guide/>}
+        />
+
+        <Route
+          path='/materi'
+          element={<Materi/>}
+        />
+
+        <Route
+          path='/materi/:lessonId'
+          element={<Materi/>}
+        />
+
+        <Route
+          path='/kuis'
+          element={<Kuis/>}
+        />
+
+        <Route
+          path='/asisten'
+          element={<Asisten/>}
         />
       </Routes>
     </BrowserRouter>
