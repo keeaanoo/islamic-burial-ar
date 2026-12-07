@@ -1,0 +1,19 @@
+{
+  "name": "Islamic Burial AR",
+  "short_name": "Burial AR",
+  "description": "Platform edukasi WebAR Islami untuk mempelajari tata cara penguburan jenazah secara interaktif.",
+  "start_url": "/islamic-burial-ar/",
+  "scope": "/islamic-burial-ar/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#58CC02",
+  "icons": [
+    {
+      "src": "/islamic-burial-ar/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
