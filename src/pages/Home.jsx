@@ -157,7 +157,7 @@ export default function Home() {
                 <Link
                   key={card.to}
                   to={card.to}
-                  className="h-full min-h-[104px] bg-white border-2 border-[#E5E5E5] hover:border-[#58CC02] rounded-2xl p-5 flex items-center gap-4 transition-colors"
+                  className="w-full min-w-0 h-full min-h-[104px] bg-white border-2 border-[#E5E5E5] hover:border-[#58CC02] rounded-2xl p-4 sm:p-5 flex items-center gap-3.5 sm:gap-4 transition-colors"
                 >
                   <div className={`w-12 h-12 rounded-2xl shrink-0 flex items-center justify-center ${card.color}`}>
                     <Icon className="w-6 h-6" />

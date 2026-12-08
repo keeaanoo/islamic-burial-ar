@@ -126,7 +126,7 @@ export default function Layout({ children, maxWidth = 'max-w-5xl' }) {
       </header>
 
       {/* Main Content */}
-      <main className={`flex-1 w-full ${maxWidth} mx-auto px-4 py-6 md:py-8`}>
+      <main className={`flex-1 w-full ${maxWidth} mx-auto px-4 py-6 md:py-8 overflow-x-hidden`}>
         {children}
       </main>
 
