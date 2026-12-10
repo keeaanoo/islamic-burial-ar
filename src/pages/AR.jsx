@@ -220,7 +220,7 @@ const AR = () => {
             <div className="mt-2.5 space-y-2.5">
               {currentStep === -1 ? (
                 <>
-                  <p className="text-sm text-[#777777] leading-relaxed">
+                  <p className="text-sm text-[#595959] leading-relaxed">
                     Pelajari prosedur pemakaman sesuai syariat Islam melalui demonstrasi 3D interaktif.
                   </p>
                   <div className="mt-2 flex items-center gap-2 text-[#46A302] text-xs font-extrabold">
@@ -319,7 +319,7 @@ const AR = () => {
       {arError ? (
         <div className="absolute inset-x-4 bottom-24 z-50 bg-white border-2 border-[#EA2B2B] rounded-2xl p-4 shadow-xl space-y-2">
           <p className="font-extrabold text-sm text-[#EA2B2B]">Kamera atau WebAR tidak dapat diakses</p>
-          <p className="text-xs text-[#777777]">
+          <p className="text-xs text-[#595959]">
             Pastikan izin kamera diaktifkan atau gunakan materi pembelajaran non-AR sebagai alternatif.
           </p>
           <button
@@ -344,7 +344,7 @@ const AR = () => {
 
       {/* 3D Model Controls */}
       {currentStep !== -1 && (
-        <div className="absolute right-3 bottom-24 z-40 flex flex-col gap-2">
+        <div className="absolute right-3 top-2/3 -translate-y-1/2 z-40 flex flex-col gap-2">
           <button
             onClick={() => setRotationY((r) => (r + 45) % 360)}
             className="w-10 h-10 rounded-xl bg-white/95 border-2 border-[#E5E5E5] flex items-center justify-center shadow cursor-pointer"
@@ -390,7 +390,7 @@ const AR = () => {
             onClick={() => setCurrentStep(0)}
             className="btn-duo-primary px-10 py-3 rounded-2xl text-base font-extrabold cursor-pointer shadow-lg"
           >
-            Mulai Simulasi
+            Mulai
           </button>
         ) : (
           <>

@@ -11,7 +11,7 @@ export default function Asisten() {
             AI AI AI
           </span>
           <h1 className="text-2xl md:text-3xl font-black">Asisten Belajar AI</h1>
-          <p className="text-sm md:text-base text-[#777777]">
+          <p className="text-sm md:text-base text-[#595959]">
             Asisten tanya jawab untuk membantu memahami materi penguburan jenazah, istilah fikih, dan langkah AR.
           </p>
         </div>
@@ -37,7 +37,7 @@ export default function Asisten() {
             </div>
             <div>
               <h2 className="font-extrabold text-base">Rancangan Arsitektur</h2>
-              <p className="text-xs text-[#777777]">Siap dihubungkan ke backend API</p>
+              <p className="text-xs text-[#595959]">Siap dihubungkan ke backend API</p>
             </div>
           </div>
 
@@ -57,7 +57,7 @@ export default function Asisten() {
         {/* Alternative Navigation */}
         <div className="bg-[#F7F7F7] border-2 border-[#E5E5E5] rounded-2xl p-5 space-y-3">
           <div className="flex items-center gap-2 font-extrabold text-sm">
-            <Server className="w-4 h-4 text-[#777777]" />
+            <Server className="w-4 h-4 text-[#595959]" />
             <span>Sambil fitur AI asisten, Anda dapat belajar melalui:</span>
           </div>
           <div className="flex flex-wrap gap-3">

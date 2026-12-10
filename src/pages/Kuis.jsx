@@ -10,6 +10,7 @@ import {
   BookOpen,
   Home,
   ArrowRight,
+  X,
 } from 'lucide-react'
 import Layout from '../components/Layout'
 import { quizTopics, quizQuestions } from '../data/quizData'
@@ -34,12 +35,20 @@ export default function Kuis() {
   const [isCorrect, setIsCorrect] = useState(false)
   const [answersLog, setAnswersLog] = useState([])
   const [isFinished, setIsFinished] = useState(false)
+  const [showExitConfirm, setShowExitConfirm] = useState(false)
 
   const startQuiz = (topicId) => {
-    const filtered =
-      topicId === 'semua'
-        ? quizQuestions
-        : quizQuestions.filter((q) => q.topicId === topicId || q.topicId === 'semua')
+    let filtered = []
+    if (topicId === 'semua') {
+      const otherTopics = quizTopics.filter((t) => t.id !== 'semua')
+      const sampled = otherTopics.flatMap((t) =>
+        shuffleArray(quizQuestions.filter((q) => q.topicId === t.id)).slice(0, 4)
+      )
+      filtered = shuffleArray(sampled)
+    } else {
+      const pool = quizQuestions.filter((q) => q.topicId === topicId)
+      filtered = shuffleArray(pool).slice(0, 8)
+    }
 
     const firstQ = filtered[0]
     setSelectedTopic(topicId)
@@ -119,8 +128,8 @@ export default function Kuis() {
               Evaluasi Pemahaman
             </span>
             <h1 className="text-2xl md:text-3xl font-black">Kuis Interaktif</h1>
-            <p className="text-sm md:text-base text-[#777777]">
-              Pilih topik kuis untuk menguji pemahaman Anda. Tidak ada pengurangan nyawa—setiap jawaban langsung disertai penjelasan.
+            <p className="text-sm md:text-base text-[#595959]">
+              Siap menguji pemahamanmu? Pilih bab dan mulai kuisnya! Setiap skor dari bab akan menambah nilai pemahaman keseluruhanmu. Yuk, kumpulkan skor setinggi mungkin!
             </p>
           </div>
 
@@ -135,7 +144,7 @@ export default function Kuis() {
                   <h2 className="font-extrabold text-base md:text-lg text-[#3C3C3C]">
                     {topic.title}
                   </h2>
-                  <p className="text-xs md:text-sm text-[#777777]">{topic.description}</p>
+                  <p className="text-xs md:text-sm text-[#595959]">{topic.description}</p>
                 </div>
                 <div className="w-10 h-10 rounded-xl bg-[#58CC02]/15 text-[#46A302] flex items-center justify-center shrink-0">
                   <ArrowRight className="w-5 h-5" />
@@ -164,11 +173,11 @@ export default function Kuis() {
               <Trophy className="w-9 h-9" />
             </div>
             <div className="space-y-1">
-              <span className="text-xs font-extrabold uppercase text-[#46A302]">
+              <span className="text-xs font-extrabold uppercase text-[#2E6B00]">
                 Kuis Selesai!
               </span>
               <h1 className="text-3xl font-black text-[#3C3C3C]">Skor Anda: {score}%</h1>
-              <p className="text-sm text-[#777777]">
+              <p className="text-sm text-[#595959]">
                 {score >= 80
                   ? 'Luar biasa! Pemahaman Anda tentang tata cara penguburan jenazah sangat baik.'
                   : 'Bagus! Anda dapat mengulas materi kembali untuk memperdalam pemahaman.'}
@@ -177,12 +186,12 @@ export default function Kuis() {
 
             <div className="grid grid-cols-3 gap-3 pt-2 max-w-md mx-auto">
               <div className="bg-[#F7F7F7] border border-[#E5E5E5] rounded-2xl p-3">
-                <p className="text-xs text-[#777777] font-bold">Total Soal</p>
+                <p className="text-xs text-[#595959] font-bold">Total Soal</p>
                 <p className="text-xl font-black">{total}</p>
               </div>
               <div className="bg-[#58CC02]/10 border border-[#58CC02]/30 rounded-2xl p-3">
                 <p className="text-xs text-[#46A302] font-bold">Benar</p>
-                <p className="text-xl font-black text-[#46A302]">{correctCount}</p>
+                <p className="text-xl font-black text-[#2E6B00]">{correctCount}</p>
               </div>
               <div className="bg-[#EA2B2B]/10 border border-[#EA2B2B]/30 rounded-2xl p-3">
                 <p className="text-xs text-[#EA2B2B] font-bold">Salah</p>
@@ -200,8 +209,8 @@ export default function Kuis() {
                   className="bg-white border-2 border-[#E5E5E5] rounded-2xl p-5 space-y-2"
                 >
                   <p className="font-extrabold text-sm text-[#3C3C3C]">{item.question.question}</p>
-                  <p className="text-xs text-[#777777] leading-relaxed">
-                    <span className="font-bold text-[#46A302]">Penjelasan: </span>
+                  <p className="text-xs text-[#595959] leading-relaxed">
+                    <span className="font-bold text-[#2E6B00]">Penjelasan: </span>
                     {item.question.explanation}
                   </p>
                 </div>
@@ -243,23 +252,26 @@ export default function Kuis() {
     currentQuestion.type === 'order-steps' || selectedOption !== null
 
   return (
-    <Layout maxWidth="max-w-2xl">
-      <div className="space-y-6">
-        {/* Progress Header */}
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => setSelectedTopic(null)}
-            className="text-xs font-extrabold text-[#777777] hover:text-[#3C3C3C] cursor-pointer"
-          >
-            Keluar
-          </button>
+    <div className="min-h-screen bg-white text-[#3C3C3C] flex flex-col">
+      <main className="flex-1 w-full max-w-2xl mx-auto px-4 py-6 md:py-10 flex flex-col justify-between gap-6">
+        <div className="space-y-6">
+          {/* Progress Header */}
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => setShowExitConfirm(true)}
+              className="btn-duo-secondary px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 shrink-0 cursor-pointer"
+              aria-label="Keluar Kuis"
+            >
+              <X className="w-4 h-4 text-[#777777]" />
+              <span>Keluar Kuis</span>
+            </button>
           <div className="flex-1 h-4 bg-[#F7F7F7] border border-[#E5E5E5] rounded-full overflow-hidden">
             <div
               className="h-full bg-[#58CC02] rounded-full transition-all duration-300"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
-          <span className="text-xs font-black text-[#777777]">
+          <span className="text-xs font-black text-[#595959]">
             {currentIndex + 1}/{questions.length}
           </span>
         </div>
@@ -382,7 +394,45 @@ export default function Kuis() {
             </button>
           )}
         </div>
-      </div>
-    </Layout>
+        </div>
+      </main>
+
+      {showExitConfirm && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="exit-quiz-title"
+        >
+          <div className="w-full max-w-sm bg-white border-2 border-[#E5E5E5] rounded-3xl p-6 space-y-4 shadow-xl">
+            <div className="space-y-1.5">
+              <h2 id="exit-quiz-title" className="text-lg font-black text-[#3C3C3C]">
+                Keluar dari Kuis?
+              </h2>
+              <p className="text-sm text-[#595959] leading-relaxed">
+                Progres kuis pada sesi ini akan hilang jika Anda keluar sekarang.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <button
+                onClick={() => setShowExitConfirm(false)}
+                className="btn-duo-primary flex-1 py-2.5 rounded-2xl text-sm font-extrabold cursor-pointer"
+              >
+                Lanjutkan Kuis
+              </button>
+              <button
+                onClick={() => {
+                  setShowExitConfirm(false)
+                  setSelectedTopic(null)
+                }}
+                className="btn-duo-secondary flex-1 py-2.5 rounded-2xl text-sm font-extrabold text-[#EA2B2B] cursor-pointer"
+              >
+                Ya, Keluar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
   )
 }

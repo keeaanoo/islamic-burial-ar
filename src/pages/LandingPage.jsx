@@ -52,13 +52,13 @@ export default function LandingPage() {
       <main className="flex-1 max-w-5xl mx-auto px-4 py-10 md:py-16 space-y-14">
         <section className="grid md:grid-cols-2 gap-8 items-center">
           <div className="space-y-5">
-            <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#58CC02]/15 text-[#46A302] text-xs font-extrabold uppercase tracking-wide">
+            {/* <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#58CC02]/15 text-[#2E6B00] text-xs font-extrabold uppercase tracking-wide">
               Platform Edukasi WebAR Islami
-            </span>
+            </span> */}
             <h1 className="text-3xl md:text-5xl font-black leading-tight text-[#3C3C3C]">
               Pelajari Tata Cara Penguburan Jenazah Secara Interaktif
             </h1>
-            <p className="text-base md:text-lg text-[#777777] leading-relaxed">
+            <p className="text-base md:text-lg text-[#595959] leading-relaxed">
               Islamic Burial AR menggabungkan materi terstruktur, visualisasi 3D Augmented Reality, kumpulan doa, dan kuis interaktif agar proses belajar lebih jelas dan mudah dipahami.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
@@ -81,7 +81,7 @@ export default function LandingPage() {
           {/* Visual Preview Card */}
           {/* <div className="bg-[#F7F7F7] border-2 border-[#E5E5E5] rounded-3xl p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#777777]">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#595959]">
                 Pratinjau Pengalaman Belajar
               </span>
               <span className="px-2.5 py-1 rounded-lg bg-[#58CC02] text-white text-xs font-bold">
@@ -90,12 +90,12 @@ export default function LandingPage() {
             </div>
             <div className="space-y-3">
               <div className="bg-white border-2 border-[#E5E5E5] rounded-2xl p-4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#58CC02]/15 text-[#46A302] flex items-center justify-center font-black">
+                <div className="w-10 h-10 rounded-xl bg-[#58CC02]/15 text-[#2E6B00] flex items-center justify-center font-black">
                   1
                 </div>
                 <div className="flex-1">
                   <p className="font-bold text-sm">Baca Materi Terstruktur</p>
-                  <p className="text-xs text-[#777777]">Pahami dasar hukum, ukuran liang, hingga adab.</p>
+                  <p className="text-xs text-[#595959]">Pahami dasar hukum, ukuran liang, hingga adab.</p>
                 </div>
               </div>
               <div className="bg-white border-2 border-[#E5E5E5] rounded-2xl p-4 flex items-center gap-3">
@@ -104,7 +104,7 @@ export default function LandingPage() {
                 </div>
                 <div className="flex-1">
                   <p className="font-bold text-sm">Simulasi 3D dengan WebAR</p>
-                  <p className="text-xs text-[#777777]">Arahkan kamera ke marker untuk melihat model 3D.</p>
+                  <p className="text-xs text-[#595959]">Arahkan kamera ke marker untuk melihat model 3D.</p>
                 </div>
               </div>
               <div className="bg-white border-2 border-[#E5E5E5] rounded-2xl p-4 flex items-center gap-3">
@@ -113,7 +113,7 @@ export default function LandingPage() {
                 </div>
                 <div className="flex-1">
                   <p className="font-bold text-sm">Uji Pemahaman Lewat Kuis</p>
-                  <p className="text-xs text-[#777777]">Dapatkan umpan balik langsung dan penjelasan.</p>
+                  <p className="text-xs text-[#595959]">Dapatkan umpan balik langsung dan penjelasan.</p>
                 </div>
               </div>
             </div>
@@ -124,7 +124,7 @@ export default function LandingPage() {
         <section className="space-y-6">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <h2 className="text-2xl md:text-3xl font-black">Metode Belajar Lengkap</h2>
-            <p className="text-sm md:text-base text-[#777777]">
+            <p className="text-sm md:text-base text-[#595959]">
               Dirancang agar mudah diikuti oleh pelajar, mahasiswa, pengajar, maupun masyarakat umum.
             </p>
           </div>
@@ -140,7 +140,7 @@ export default function LandingPage() {
                     <Icon className="w-6 h-6" />
                   </div>
                   <h3 className="font-extrabold text-base">{item.title}</h3>
-                  <p className="text-sm text-[#777777] leading-relaxed">{item.desc}</p>
+                  <p className="text-sm text-[#595959] leading-relaxed">{item.desc}</p>
                 </div>
               )
             })}
@@ -151,8 +151,8 @@ export default function LandingPage() {
         <section className="bg-[#F7F7F7] border-2 border-[#E5E5E5] rounded-2xl p-5 flex items-start gap-3">
           <ShieldCheck className="w-6 h-6 text-[#1CB0F6] shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <h3 className="font-extrabold text-sm">Catatan Edukasi</h3>
-            <p className="text-xs md:text-sm text-[#777777] leading-relaxed">
+            <h3 className="font-extrabold text-sm">Catatan</h3>
+            <p className="text-xs md:text-sm text-[#595959] leading-relaxed">
               Platform ini merupakan media bantu pembelajaran. Materi keagamaan di dalamnya tidak menggantikan bimbingan langsung dari ustadz, guru agama, atau otoritas keagamaan setempat.
             </p>
           </div>

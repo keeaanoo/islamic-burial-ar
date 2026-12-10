@@ -3,7 +3,7 @@ export default function LessonIllustration({ lessonId }) {
     return (
       <figure className="bg-[#F7F7F7] border-2 border-[#E5E5E5] rounded-2xl p-4 md:p-5 space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-extrabold uppercase tracking-wide text-[#46A302]">
+          <span className="text-xs font-extrabold uppercase tracking-wide text-[#58CC02]">
             Ilustrasi Visual: Model Galian Kubur
           </span>
           <span className="text-[11px] font-bold text-[#777777]"></span>
@@ -32,7 +32,7 @@ export default function LessonIllustration({ lessonId }) {
     return (
       <figure className="bg-[#F7F7F7] border-2 border-[#E5E5E5] rounded-2xl p-4 md:p-5 space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-extrabold uppercase tracking-wide text-[#46A302]">
+          <span className="text-xs font-extrabold uppercase tracking-wide text-[#58CC02]">
             Ilustrasi Visual: Arah Menurunkan Jenazah
           </span>
           <span className="text-[11px] font-bold text-[#777777]"></span>
@@ -59,7 +59,7 @@ export default function LessonIllustration({ lessonId }) {
     return (
       <figure className="bg-[#F7F7F7] border-2 border-[#E5E5E5] rounded-2xl p-4 md:p-5 space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-extrabold uppercase tracking-wide text-[#46A302]">
+          <span className="text-xs font-extrabold uppercase tracking-wide text-[#58CC02]">
             Ilustrasi Visual: Posisi di Dalam Liang Lahat
           </span>
           <span className="text-[11px] font-bold text-[#777777]"></span>
@@ -86,7 +86,7 @@ export default function LessonIllustration({ lessonId }) {
     return (
       <figure className="bg-[#F7F7F7] border-2 border-[#E5E5E5] rounded-2xl p-4 md:p-5 space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-extrabold uppercase tracking-wide text-[#46A302]">
+          <span className="text-xs font-extrabold uppercase tracking-wide text-[#58CC02]">
             Ilustrasi Visual: Penutupan & Gundukan Makam
           </span>
           <span className="text-[11px] font-bold text-[#777777]"></span>

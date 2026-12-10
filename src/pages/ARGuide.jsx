@@ -34,7 +34,7 @@ export default function ARGuide() {
             Persiapan WebAR
           </span>
           <h1 className="text-2xl md:text-3xl font-black">Panduan Sebelum Memulai AR</h1>
-          <p className="text-sm md:text-base text-[#777777]">
+          <p className="text-sm md:text-base text-[#595959]">
             Ikuti langkah berikut agar pengalaman visualisasi 3D berjalan lancar. Kamera baru akan aktif setelah Anda menekan tombol mulai.
           </p>
         </div>
@@ -53,7 +53,7 @@ export default function ARGuide() {
                 </div>
                 <div className="space-y-1">
                   <h2 className="font-extrabold text-base">{step.title}</h2>
-                  <p className="text-sm text-[#777777] leading-relaxed">{step.desc}</p>
+                  <p className="text-sm text-[#595959] leading-relaxed">{step.desc}</p>
                 </div>
               </div>
             )
@@ -66,7 +66,7 @@ export default function ARGuide() {
             <AlertTriangle className="w-4 h-4 text-[#FFB020]" />
             <span>Jika Mengalami Kendala (Troubleshooting)</span>
           </div>
-          <ul className="text-xs md:text-sm text-[#777777] space-y-1.5 list-disc pl-5">
+          <ul className="text-xs md:text-sm text-[#595959] space-y-1.5 list-disc pl-5">
             <li>Jika kamera tidak muncul, periksa pengaturan izin kamera pada browser Anda dan muat ulang halaman.</li>
             <li>Jika model 3D tidak terdeteksi, pastikan seluruh bagian marker terlihat jelas dan tidak terpotong.</li>
             <li>Jika perangkat tidak mendukung WebAR, Anda tetap dapat mempelajari seluruh tahapan melalui halaman <strong>Materi</strong>.</li>

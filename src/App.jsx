@@ -8,6 +8,7 @@ import Guide from './pages/ARGuide';
 import Materi from './pages/Materi';
 import Kuis from './pages/Kuis';
 import Asisten from './pages/Asisten';
+import Referensi from './pages/Referensi';
 
 
 const App = () => {
@@ -58,6 +59,11 @@ const App = () => {
         <Route
           path='/asisten'
           element={<Asisten/>}
+        />
+
+        <Route
+          path='/referensi'
+          element={<Referensi/>}
         />
       </Routes>
     </BrowserRouter>

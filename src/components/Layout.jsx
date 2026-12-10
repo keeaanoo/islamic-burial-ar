@@ -5,7 +5,7 @@ import { Home, BookOpen, Scan, HeartHandshake, Trophy, Bot, ChevronDown, Menu } 
 const navItems = [
   { path: '/home', label: 'Beranda', icon: Home },
   { path: '/materi', label: 'Materi', icon: BookOpen },
-  { path: '/guide', label: 'Panduan AR', icon: Scan },
+  { path: '/guide', label: 'AR', icon: Scan },
   { path: '/doa', label: 'Doa & Niat', icon: HeartHandshake },
   { path: '/kuis', label: 'Kuis', icon: Trophy },
 ]
@@ -66,7 +66,7 @@ export default function Layout({ children, maxWidth = 'max-w-5xl' }) {
               <Menu className="w-4 h-4 text-[#3C3C3C]" />
               <span>Menu</span>
               <ChevronDown
-                className={`w-4 h-4 text-[#777777] transition-transform duration-200 ${
+                className={`w-4 h-4 text-[#595959] transition-transform duration-200 ${
                   menuOpen ? 'rotate-180' : ''
                 }`}
               />
@@ -147,7 +147,7 @@ export default function Layout({ children, maxWidth = 'max-w-5xl' }) {
                 className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-extrabold transition-all ${
                   active
                     ? 'text-[#46A302] bg-[#58CC02]/15 px-3.5'
-                    : 'text-[#777777] hover:bg-[#F7F7F7]'
+                    : 'text-[#595959] hover:bg-[#F7F7F7]'
                 }`}
               >
                 <Icon className="w-5 h-5 shrink-0" />

@@ -13,12 +13,21 @@ import {
 import Layout from '../components/Layout'
 import { getProgress } from '../lib/progress'
 import { lessonsData } from '../data/lessonsData'
+import { quizTopics } from '../data/quizData'
 
 export default function Home() {
   const progress = getProgress()
   const totalLessons = lessonsData.length
   const completedCount = progress.completedLessons.length
   const progressPercent = Math.round((completedCount / totalLessons) * 100)
+  const topicScoresSum = quizTopics.reduce(
+    (sum, t) => sum + (progress.bestQuizScoresByTopic?.[t.id] ?? 0),
+    0
+  )
+  const avgTopicBestScore = quizTopics.length > 0 ? topicScoresSum / quizTopics.length : 0
+  const masteryPercent = Math.round(
+    (completedCount / totalLessons) * 30 + (avgTopicBestScore / 100) * 70
+  )
 
   const lastLesson = progress.lastVisitedLesson
     ? lessonsData.find((l) => l.id === progress.lastVisitedLesson)
@@ -33,7 +42,7 @@ export default function Home() {
       title: 'Materi Pembelajaran',
       desc: `${completedCount}/${totalLessons} bab selesai dipelajari`,
       icon: BookOpen,
-      badge: 'Rekomendasi',
+      // badge: 'Rekomendasi',
       color: 'bg-[#58CC02]/15 text-[#46A302]',
     },
     {
@@ -65,7 +74,7 @@ export default function Home() {
       title: 'Asisten AI (Beta)',
       desc: 'Arsitektur asisten tanya jawab materi',
       icon: Bot,
-      color: 'bg-[#F7F7F7] text-[#777777]',
+      color: 'bg-[#F7F7F7] text-[#595959]',
     },
   ]
 
@@ -78,19 +87,17 @@ export default function Home() {
             <h1 className="text-2xl md:text-3xl font-black text-[#3C3C3C]">
               Selamat Datang di Islamic Burial AR
             </h1>
-            <p className="text-sm md:text-base text-[#777777]">
+            <p className="text-sm md:text-base text-[#595959]">
               Pelajari tata cara penguburan jenazah secara bertahap melalui materi, AR 3D, doa, dan kuis.
             </p>
           </div>
-          {progress.xp > 0 && (
-            <div className="shrink-0 bg-white border-2 border-[#E5E5E5] rounded-2xl px-4 py-2.5 flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-[#FFB020]" />
-              <div>
-                <p className="text-xs text-[#777777] font-bold">Total Poin</p>
-                <p className="text-base font-black text-[#3C3C3C]">{progress.xp} XP</p>
-              </div>
+          <div className="shrink-0 bg-white border-2 border-[#E5E5E5] rounded-2xl px-4 py-2.5 flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-[#FFB020]" />
+            <div>
+              <p className="text-xs text-[#595959] font-bold">Total Pemahaman</p>
+              <p className="text-base font-black text-[#3C3C3C]">{masteryPercent}%</p>
             </div>
-          )}
+          </div>
         </section>
 
         {/* Progress & Continue Learning */}
@@ -99,7 +106,7 @@ export default function Home() {
           <div className="bg-white border-2 border-[#E5E5E5] rounded-3xl p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-extrabold text-base">Progres Belajar Anda</h2>
-              <span className="text-sm font-black text-[#46A302]">{progressPercent}%</span>
+              <span className="text-sm font-black text-[#2E6B00]">{progressPercent}%</span>
             </div>
             <div className="w-full h-4 bg-[#F7F7F7] border border-[#E5E5E5] rounded-full overflow-hidden">
               <div
@@ -107,17 +114,12 @@ export default function Home() {
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
-            <div className="flex flex-wrap gap-4 text-xs font-bold text-[#777777]">
+            <div className="flex flex-wrap gap-4 text-xs font-bold text-[#595959]">
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-[#58CC02]" />
                 {completedCount} dari {totalLessons} Bab Selesai
               </span>
-              {progress.bestQuizScore !== null && (
-                <span className="flex items-center gap-1.5">
-                  <Trophy className="w-4 h-4 text-[#FFB020]" />
-                  Skor Kuis Terbaik: {progress.bestQuizScore}%
-                </span>
-              )}
+
             </div>
           </div>
 
@@ -132,7 +134,7 @@ export default function Home() {
                   ? `Bab ${lastLesson.number}: ${lastLesson.title}`
                   : `Bab ${nextRecommendedLesson.number}: ${nextRecommendedLesson.title}`}
               </h2>
-              <p className="text-xs text-[#777777]">
+              <p className="text-xs text-[#595959]">
                 {lastLesson
                   ? 'Lanjutkan dari materi yang terakhir Anda buka.'
                   : 'Mulai dari materi dasar sebelum mencoba simulasi AR.'}
@@ -167,14 +169,14 @@ export default function Home() {
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="font-extrabold text-base text-[#3C3C3C] truncate">{card.title}</h3>
                       {card.badge && (
-                        <span className="shrink-0 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#58CC02]/15 text-[#46A302]">
+                        <span className="shrink-0 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#58CC02]/15 text-[#2E6B00]">
                           {card.badge}
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-[#777777] line-clamp-2">{card.desc}</p>
+                    <p className="text-xs text-[#595959] line-clamp-2">{card.desc}</p>
                   </div>
-                  <ChevronRight className="w-5 h-5 text-[#777777] group-hover:text-[#58CC02] group-hover:translate-x-0.5 shrink-0 transition-all" />
+                  <ChevronRight className="w-5 h-5 text-[#595959] group-hover:text-[#58CC02] group-hover:translate-x-0.5 shrink-0 transition-all" />
                 </Link>
               )
             })}

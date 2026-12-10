@@ -24,7 +24,7 @@ export default function Doa() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl md:text-3xl font-black">Doa & Niat Penguburan</h1>
-            <p className="text-sm text-[#777777]">
+            <p className="text-sm text-[#595959]">
               Kumpulan bacaan doa dan niat yang berkaitan dengan proses penguburan jenazah.
             </p>
           </div>
@@ -59,7 +59,7 @@ export default function Doa() {
                     <h2 className="font-extrabold text-base md:text-lg text-[#3C3C3C]">
                       {item.title}
                     </h2>
-                    <p className="text-xs text-[#777777]">{item.context}</p>
+                    <p className="text-xs text-[#595959]">{item.context}</p>
                   </div>
                   <button
                     onClick={() => handleCopy(item)}
@@ -69,7 +69,7 @@ export default function Doa() {
                     {isCopied ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-[#58CC02]" />
-                        <span className="text-[#46A302]">Tersalin</span>
+                        <span className="text-[#2E6B00]">Tersalin</span>
                       </>
                     ) : (
                       <>
@@ -93,7 +93,7 @@ export default function Doa() {
                     <span className="font-bold">Artinya: </span>"{item.translation}"
                   </p>
                   {item.note && (
-                    <p className="text-xs text-[#777777] pt-1 border-t border-[#E5E5E5]">
+                    <p className="text-xs text-[#595959] pt-1 border-t border-[#E5E5E5]">
                       Catatan: {item.note}
                     </p>
                   )}
