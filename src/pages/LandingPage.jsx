@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { BookOpen, Scan, HeartHandshake, Trophy, ArrowRight, ShieldCheck } from 'lucide-react'
+import ContrastSettings from '../components/ContrastSettings'
 
 const features = [
   {
@@ -33,9 +34,16 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-white text-[#3C3C3C] flex flex-col">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] btn-duo-primary rounded-xl px-4 py-2 font-bold"
+      >
+        Lewati ke konten utama
+      </a>
+
       {/* Header */}
       <header className="border-b-2 border-[#E5E5E5] bg-white">
-        <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-center gap-10">
+        <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5 font-extrabold text-lg">
             <img
               src={`${import.meta.env.BASE_URL}logo.svg`}
@@ -44,12 +52,12 @@ export default function LandingPage() {
             />
             <span>Islamic Burial AR</span>
           </div>
-
+          <ContrastSettings compact />
         </div>
       </header>
 
       {/* Hero Section */}
-      <main className="flex-1 max-w-5xl mx-auto px-4 py-10 md:py-16 space-y-14">
+      <main id="main-content" tabIndex="-1" className="flex-1 max-w-5xl mx-auto px-4 py-10 md:py-16 space-y-14">
         <section className="grid md:grid-cols-2 gap-8 items-center">
           <div className="space-y-5">
             {/* <span className="inline-block px-3.5 py-1.5 rounded-full bg-[#58CC02]/15 text-[#2E6B00] text-xs font-extrabold uppercase tracking-wide">

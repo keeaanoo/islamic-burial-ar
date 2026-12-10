@@ -81,6 +81,7 @@ export default function Doa() {
                 </div>
 
                 <p
+                  lang="ar"
                   dir="rtl"
                   className="text-right text-xl md:text-2xl leading-loose font-semibold text-[#3C3C3C] bg-[#F7F7F7] rounded-xl p-4"
                 >

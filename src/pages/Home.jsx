@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   BookOpen,
@@ -11,12 +12,19 @@ import {
   Sparkles,
 } from 'lucide-react'
 import Layout from '../components/Layout'
-import { getProgress } from '../lib/progress'
+import { getProgress, PROGRESS_RESET_EVENT } from '../lib/progress'
 import { lessonsData } from '../data/lessonsData'
 import { quizTopics } from '../data/quizData'
 
 export default function Home() {
-  const progress = getProgress()
+  const [progress, setProgress] = useState(() => getProgress())
+
+  useEffect(() => {
+    const handleProgressReset = () => setProgress(getProgress())
+    window.addEventListener(PROGRESS_RESET_EVENT, handleProgressReset)
+    return () => window.removeEventListener(PROGRESS_RESET_EVENT, handleProgressReset)
+  }, [])
+
   const totalLessons = lessonsData.length
   const completedCount = progress.completedLessons.length
   const progressPercent = Math.round((completedCount / totalLessons) * 100)
@@ -108,7 +116,14 @@ export default function Home() {
               <h2 className="font-extrabold text-base">Progres Belajar Anda</h2>
               <span className="text-sm font-black text-[#2E6B00]">{progressPercent}%</span>
             </div>
-            <div className="w-full h-4 bg-[#F7F7F7] border border-[#E5E5E5] rounded-full overflow-hidden">
+            <div
+              className="w-full h-4 bg-[#F7F7F7] border border-[#E5E5E5] rounded-full overflow-hidden"
+              role="progressbar"
+              aria-label="Progres belajar"
+              aria-valuenow={progressPercent}
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
               <div
                 className="h-full bg-[#58CC02] rounded-full transition-all duration-300"
                 style={{ width: `${progressPercent}%` }}

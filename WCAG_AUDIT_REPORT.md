@@ -11,6 +11,22 @@ Audit dilakukan melalui peninjauan kode halaman dan komponen, pemeriksaan browse
 
 Temuan berdampak tertinggi adalah bahasa dokumen yang tidak sesuai, kontras teks yang rendah pada tombol dan label, serta status kuis yang tidak tersedia secara semantik bagi teknologi bantu. Dialog konfirmasi keluar kuis juga tidak memindahkan fokus ke dialog. Ini bukan sertifikasi atau evaluasi menyeluruh: pengujian dengan pembaca layar, pembesaran/reflow, dan perangkat nyata belum dilakukan.
 
+## Status tindak lanjut
+
+Perbaikan berikut telah diterapkan pada branch `wcag/accessibility`:
+
+- Bahasa dokumen diubah menjadi Indonesia (`id`) dan bacaan Arab diberi `lang="ar"`.
+- Palet warna asli dari branch `before-wcag-adjustment` dipertahankan sebagai tampilan default. Pengaturan “Kontras tinggi” tersedia dari header dan tersimpan di browser; saat aktif, tombol utama memakai hijau gelap `#347A00` dengan teks putih (5.34:1), teks biru `#006DA8` (5.60:1), hijau `#2E6B00` (6.52:1), dan abu-abu `#6A6A6A` (5.41:1), serta batas `#8A8A8A` (3.45:1 pada putih; 3.22:1 pada `#F7F7F7`).
+- Mode kontras tinggi bersifat opsional. Karena palet default asli dipertahankan, kegagalan kontras yang dicatat pada temuan 2 tetap ada saat mode tersebut tidak diaktifkan; opsi ini tidak menjadikan tampilan default konforman WCAG AA.
+- Progress bar memakai hijau gelap dalam mode kontras tinggi dan nilai progress diekspos secara semantik.
+- Pilihan kuis mengungkapkan status terpilih secara semantik dan visual; hasil jawaban diumumkan melalui live region.
+- Konfirmasi keluar kuis menggunakan dialog native, dengan fokus awal, Escape, dan pemulihan fokus.
+- Ditambahkan tautan lewati konten, indikator fokus keyboard, judul per rute, landmark utama untuk AR, navigasi dengan tautan standar, dan penanda halaman aktif.
+
+**Validasi setelah perbaikan:** `npm run build` berhasil. Pemeriksaan browser spot-check mengonfirmasi bahasa, judul halaman, progressbar, pilihan kuis, live region, dialog/fokus, dan tidak menemukan overflow horizontal pada rute yang diuji pada lebar 320 px. `npm run lint` masih gagal pada 8 temuan yang sudah ada sebelumnya di `src/components/ui/button.jsx`, `src/pages/Asisten.jsx`, `src/pages/Kuis.jsx`, `src/pages/Materi.jsx`, dan `vite.config.js`.
+
+**Status konformansi:** perbaikan semantik dan interaksi telah diterapkan, dan tersedia palet kontras tinggi opsional. Namun, palet default tetap memiliki kegagalan kontras yang tercatat pada temuan 2. Situs belum dapat dinyatakan konforman WCAG 2.2 AA sebelum palet default juga memenuhi kontras dan pengujian menyeluruh dengan pembaca layar, pembesaran/reflow, perangkat nyata, serta semua status interaksi selesai.
+
 ## Temuan
 
 ### 1. Bahasa dokumen salah, dan bahasa teks Arab tidak ditandai
@@ -38,7 +54,7 @@ Pengukuran warna dari stylesheet menunjukkan pasangan yang gagal:
 Tombol utama memakai teks putih di atas `#58CC02` secara luas; misalnya pada CTA di landing dan kuis. Garis batas `#E5E5E5` pada latar putih juga memiliki kontras kurang dari 3:1, sehingga batas beberapa kontrol berpotensi sulit dikenali.
 
 - Bukti: [`index.css`](./src/index.css#L66), [`index.css`](./src/index.css#L159), [`LandingPage.jsx`](./src/pages/LandingPage.jsx#L67), [`Kuis.jsx`](./src/pages/Kuis.jsx#L384)
-- Rekomendasi: gelapkan warna tombol utama atau ubah kombinasi teks/latar; periksa semua teks berwarna pada latar putih dan latar berwarna; tingkatkan kontras batas kontrol yang diperlukan untuk mengenali komponen.
+- Rekomendasi: palet default perlu memenuhi kontras minimum untuk klaim konformansi WCAG AA. Mode kontras tinggi opsional tersedia sebagai bantuan tambahan, tetapi tidak menggantikan perbaikan pada default; periksa pula semua status, teks berwarna, dan batas kontrol.
 
 ### 3. Pilihan jawaban kuis tidak mengungkapkan status terpilih
 

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Trophy,
@@ -36,6 +36,19 @@ export default function Kuis() {
   const [answersLog, setAnswersLog] = useState([])
   const [isFinished, setIsFinished] = useState(false)
   const [showExitConfirm, setShowExitConfirm] = useState(false)
+  const exitDialogRef = useRef(null)
+
+  useEffect(() => {
+    if (!showExitConfirm) return
+
+    const dialog = exitDialogRef.current
+    if (!dialog || dialog.open) return
+
+    dialog.showModal()
+    return () => {
+      if (dialog.open) dialog.close()
+    }
+  }, [showExitConfirm])
 
   const startQuiz = (topicId) => {
     let filtered = []
@@ -253,7 +266,13 @@ export default function Kuis() {
 
   return (
     <div className="min-h-screen bg-white text-[#3C3C3C] flex flex-col">
-      <main className="flex-1 w-full max-w-2xl mx-auto px-4 py-6 md:py-10 flex flex-col justify-between gap-6">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] btn-duo-primary rounded-xl px-4 py-2 font-bold"
+      >
+        Lewati ke konten utama
+      </a>
+      <main id="main-content" tabIndex="-1" className="flex-1 w-full max-w-2xl mx-auto px-4 py-6 md:py-10 flex flex-col justify-between gap-6">
         <div className="space-y-6">
           {/* Progress Header */}
           <div className="flex items-center gap-3">
@@ -265,7 +284,15 @@ export default function Kuis() {
               <X className="w-4 h-4 text-[#777777]" />
               <span>Keluar Kuis</span>
             </button>
-          <div className="flex-1 h-4 bg-[#F7F7F7] border border-[#E5E5E5] rounded-full overflow-hidden">
+          <div
+            className="flex-1 h-4 bg-[#F7F7F7] border border-[#E5E5E5] rounded-full overflow-hidden"
+            role="progressbar"
+            aria-label="Progres kuis"
+            aria-valuenow={currentIndex + 1}
+            aria-valuemin={1}
+            aria-valuemax={questions.length}
+            aria-valuetext={`${currentIndex + 1} dari ${questions.length}`}
+          >
             <div
               className="h-full bg-[#58CC02] rounded-full transition-all duration-300"
               style={{ width: `${progressPercent}%` }}
@@ -285,13 +312,13 @@ export default function Kuis() {
               ? 'Benar / Salah'
               : 'Pilihan Ganda'}
           </span>
-          <h1 className="text-xl md:text-2xl font-black text-[#3C3C3C] leading-snug">
+          <h1 id="quiz-question" className="text-xl md:text-2xl font-black text-[#3C3C3C] leading-snug">
             {currentQuestion.question}
           </h1>
 
           {/* Options */}
           {currentQuestion.type === 'order-steps' ? (
-            <div className="space-y-2.5">
+            <div className="space-y-2.5" role="group" aria-labelledby="quiz-question">
               {orderedSteps.map((step, idx) => (
                 <div
                   key={step}
@@ -325,7 +352,7 @@ export default function Kuis() {
               ))}
             </div>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-3" role="group" aria-labelledby="quiz-question">
               {currentQuestion.options.map((option) => {
                 const isSelected = selectedOption === option
                 return (
@@ -333,13 +360,20 @@ export default function Kuis() {
                     key={option}
                     disabled={isChecked}
                     onClick={() => setSelectedOption(option)}
-                    className={`w-full text-left p-4 rounded-2xl border-2 border-b-4 font-bold text-sm md:text-base transition-all cursor-pointer ${
+                    aria-pressed={isSelected}
+                    className={`w-full flex items-center justify-between gap-3 text-left p-4 rounded-2xl border-2 border-b-4 font-bold text-sm md:text-base transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-[#1CB0F6]/10 border-[#1CB0F6] text-[#3C3C3C]'
                         : 'bg-white border-[#E5E5E5] hover:bg-[#F7F7F7] text-[#3C3C3C]'
                     } disabled:cursor-default`}
                   >
-                    {option}
+                    <span>{option}</span>
+                    {isSelected && (
+                      <span className="inline-flex items-center gap-1.5 shrink-0 text-[#1CB0F6]" aria-hidden="true">
+                        <CheckCircle2 className="w-5 h-5" />
+                        <span className="text-xs font-extrabold">Dipilih</span>
+                      </span>
+                    )}
                   </button>
                 )
               })}
@@ -350,6 +384,9 @@ export default function Kuis() {
         {/* Feedback Banner */}
         {isChecked && (
           <div
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
             className={`rounded-2xl p-4 border-2 space-y-1.5 ${
               isCorrect
                 ? 'bg-[#58CC02]/10 border-[#58CC02] text-[#3C3C3C]'
@@ -398,10 +435,20 @@ export default function Kuis() {
       </main>
 
       {showExitConfirm && (
-        <div
-          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
+        <dialog
+          ref={exitDialogRef}
+          onClose={() => setShowExitConfirm(false)}
+          onCancel={(event) => {
+            event.preventDefault()
+            exitDialogRef.current?.close()
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') {
+              event.preventDefault()
+              exitDialogRef.current?.close()
+            }
+          }}
+          className="fixed inset-0 z-50 m-0 flex h-dvh w-screen max-w-none items-center justify-center border-0 bg-transparent p-4 text-inherit backdrop:bg-black/50 backdrop:backdrop-blur-xs"
           aria-labelledby="exit-quiz-title"
         >
           <div className="w-full max-w-sm bg-white border-2 border-[#E5E5E5] rounded-3xl p-6 space-y-4 shadow-xl">
@@ -415,14 +462,14 @@ export default function Kuis() {
             </div>
             <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
               <button
-                onClick={() => setShowExitConfirm(false)}
+                onClick={() => exitDialogRef.current?.close()}
                 className="btn-duo-primary flex-1 py-2.5 rounded-2xl text-sm font-extrabold cursor-pointer"
               >
                 Lanjutkan Kuis
               </button>
               <button
                 onClick={() => {
-                  setShowExitConfirm(false)
+                  exitDialogRef.current?.close()
                   setSelectedTopic(null)
                 }}
                 className="btn-duo-secondary flex-1 py-2.5 rounded-2xl text-sm font-extrabold text-[#EA2B2B] cursor-pointer"
@@ -431,7 +478,7 @@ export default function Kuis() {
               </button>
             </div>
           </div>
-        </div>
+        </dialog>
       )}
     </div>
   )

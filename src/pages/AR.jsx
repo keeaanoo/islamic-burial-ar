@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ChevronLeft, ChevronUp, ChevronDown, Maximize2, RotateCw, ZoomIn, ZoomOut, RotateCcw, BookOpen } from 'lucide-react'
+import ContrastSettings from '../components/ContrastSettings'
 import 'aframe-extras'
 import targetsMind from '../assets/targets.mind?url'
 import gltf from '../assets/model-backup-textured.gltf?url'
@@ -266,7 +267,7 @@ const AR = () => {
   }
 
   return (
-    <div className="relative w-screen h-screen">
+    <main id="main-content" tabIndex="-1" className="relative w-screen h-screen">
       <a-scene
         ref={sceneRef}
         mindar-image={`imageTargetSrc: ${targetsMind}; filterMinCF:0.001; filterBeta:0.001; uiScanning:no;`}
@@ -309,7 +310,7 @@ const AR = () => {
         <h1 className="text-base md:text-lg font-black tracking-tight text-[#3C3C3C]">
           Islamic Burial <span className="text-[#58CC02]">AR</span>
         </h1>
-        <div className="w-16" />
+        <ContrastSettings compact />
       </div>
 
       {/* Card retractable */}
@@ -423,7 +424,7 @@ const AR = () => {
           </>
         )}
       </div>
-    </div>
+    </main>
   )
 }
 

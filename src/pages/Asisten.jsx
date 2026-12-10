@@ -57,8 +57,8 @@ export default function Asisten() {
         {/* Alternative Navigation */}
         <div className="bg-[#F7F7F7] border-2 border-[#E5E5E5] rounded-2xl p-5 space-y-3">
           <div className="flex items-center gap-2 font-extrabold text-sm">
-            <Server className="w-4 h-4 text-[#595959]" />
-            <span>Sambil fitur AI asisten, Anda dapat belajar melalui:</span>
+            <Server className="w-5 h-5 text-[#595959]" />
+            <span>Sambil menunggu fitur AI asisten, Kamu bisa belajar melalui:</span>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link

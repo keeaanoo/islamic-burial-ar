@@ -1,6 +1,7 @@
 import { lessonsData } from '../data/lessonsData'
 
 const STORAGE_KEY = 'islamic_burial_ar_progress_v1'
+export const PROGRESS_RESET_EVENT = 'islamic-burial-ar:progress-reset'
 const VALID_LESSON_IDS = new Set(lessonsData.map((l) => l.id))
 
 const DEFAULT_PROGRESS = {
@@ -34,6 +35,12 @@ export function getProgress() {
   } catch {
     return { ...DEFAULT_PROGRESS }
   }
+}
+
+export function clearProgress() {
+  localStorage.removeItem(STORAGE_KEY)
+  window.dispatchEvent(new Event(PROGRESS_RESET_EVENT))
+  return getProgress()
 }
 
 function saveProgress(next) {

@@ -125,12 +125,23 @@ function FormattedContent({ content }) {
   )
 }
 import { lessonsData } from '../data/lessonsData'
-import { getProgress, markLessonVisited, toggleLessonCompleted } from '../lib/progress'
+import {
+  getProgress,
+  markLessonVisited,
+  PROGRESS_RESET_EVENT,
+  toggleLessonCompleted,
+} from '../lib/progress'
 
 export default function Materi() {
   const { lessonId } = useParams()
   const navigate = useNavigate()
   const [progress, setProgress] = useState(() => getProgress())
+
+  useEffect(() => {
+    const handleProgressReset = () => setProgress(getProgress())
+    window.addEventListener(PROGRESS_RESET_EVENT, handleProgressReset)
+    return () => window.removeEventListener(PROGRESS_RESET_EVENT, handleProgressReset)
+  }, [])
 
   const activeLesson = lessonId
     ? lessonsData.find((l) => l.id === lessonId)
@@ -189,7 +200,14 @@ export default function Materi() {
                 {completedCount}/{lessonsData.length} Bab ({percent}%)
               </span>
             </div>
-            <div className="w-full h-3 bg-white border border-[#E5E5E5] rounded-full overflow-hidden">
+            <div
+              className="w-full h-3 bg-white border border-[#E5E5E5] rounded-full overflow-hidden"
+              role="progressbar"
+              aria-label="Progres materi"
+              aria-valuenow={percent}
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
               <div
                 className="h-full bg-[#58CC02] rounded-full transition-all duration-300"
                 style={{ width: `${percent}%` }}
@@ -289,7 +307,7 @@ export default function Materi() {
 
         {/* Learning Objectives */}
         <div className="bg-[#58CC02]/10 border-2 border-[#58CC02]/30 rounded-2xl p-5 space-y-2">
-          <h2 class="font-extrabold text-sm text-[#46A302] uppercase tracking-wide">Tujuan Pembelajaran</h2>
+          <h2 className="font-extrabold text-sm text-[#46A302] uppercase tracking-wide">Tujuan Pembelajaran</h2>
           <ul className="space-y-1.5 text-sm text-[#3C3C3C] list-disc pl-5">
             {activeLesson.objectives.map((obj, idx) => (
               <li key={idx}>{obj}</li>
