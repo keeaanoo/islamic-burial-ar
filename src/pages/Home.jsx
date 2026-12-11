@@ -3,10 +3,9 @@ import { Link } from 'react-router-dom'
 import {
   BookOpen,
   Scan,
-  HeartHandshake,
+  HandHeart,
   Trophy,
   Bot,
-  ArrowRight,
   ChevronRight,
   CheckCircle2,
   Sparkles,
@@ -63,7 +62,7 @@ export default function Home() {
       to: '/doa',
       title: 'Doa & Niat',
       desc: 'Bacaan Arab, latin, dan terjemahan',
-      icon: HeartHandshake,
+      icon: HandHeart,
       color: 'bg-[#CE82FF]/15 text-[#9B51E0]',
     },
     {
@@ -159,7 +158,7 @@ export default function Home() {
               className="btn-duo-primary px-5 py-3 rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2"
             >
               <span>{lastLesson ? 'Lanjutkan Materi' : 'Mulai Bab Pertama'}</span>
-              <ArrowRight className="w-4 h-4" />
+              <ChevronRight className="w-4 h-4" />
             </Link>
           </div>
         </section>

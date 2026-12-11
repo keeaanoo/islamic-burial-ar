@@ -9,7 +9,7 @@ import {
   RotateCcw,
   BookOpen,
   Home,
-  ArrowRight,
+  ChevronRight,
   X,
 } from 'lucide-react'
 import Layout from '../components/Layout'
@@ -161,7 +161,7 @@ export default function Kuis() {
                   <p className="text-xs md:text-sm text-[#595959]">{topic.description}</p>
                 </div>
                 <div className="w-10 h-10 rounded-xl bg-[#58CC02]/15 text-[#46A302] flex items-center justify-center shrink-0">
-                  <ArrowRight className="w-5 h-5" />
+                  <ChevronRight className="w-5 h-5" />
                 </div>
               </button>
             ))}

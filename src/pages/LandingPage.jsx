@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import { BookOpen, Scan, HeartHandshake, Trophy, ArrowRight, ShieldCheck } from 'lucide-react'
+import { BookOpen, Scan, HeartHandshake, Trophy, ChevronRight, ShieldCheck } from 'lucide-react'
 import ContrastSettings from '../components/ContrastSettings'
 
 const features = [
@@ -75,7 +75,7 @@ export default function LandingPage() {
                 className="btn-duo-primary px-7 py-3.5 rounded-2xl text-base font-extrabold flex items-center gap-2 cursor-pointer"
               >
                 <span>Mulai Belajar</span>
-                <ArrowRight className="w-5 h-5" />
+                <ChevronRight className="w-5 h-5" />
               </button>
               <button
                 onClick={() => navigate('/guide')}

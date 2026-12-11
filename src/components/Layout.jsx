@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Home, BookOpen, Scan, HeartHandshake, Trophy, Bot, ChevronDown, Menu } from 'lucide-react'
+import { Home, BookOpen, Scan, HandHeart, Trophy, Bot, ChevronDown, Menu } from 'lucide-react'
 import ContrastSettings from './ContrastSettings'
 
 const navItems = [
   { path: '/home', label: 'Beranda', icon: Home },
   { path: '/materi', label: 'Materi', icon: BookOpen },
   { path: '/guide', label: 'AR', icon: Scan },
-  { path: '/doa', label: 'Doa & Niat', icon: HeartHandshake },
+  { path: '/doa', label: 'Doa & Niat', icon: HandHeart },
   { path: '/kuis', label: 'Kuis', icon: Trophy },
 ]
 
