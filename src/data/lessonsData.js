@@ -157,7 +157,7 @@ Khusus untuk jenazah wanita, disunnahkan pula bagi para pengiring untuk membenta
     title: 'Menata Posisi Jenazah di Dalam Liang Lahad',
     duration: '5 menit',
     objectives: [
-      'Memahami posisi jenazah miring ke kanan menghadap Kiblat.',
+      'Memahami posisi jenazah di liang kubur.',
       'Mengetahui prosedur pelepasan tali kafan, penempelan pipi ke tanah, dan penyangga tubuh.',
     ],
     sections: [

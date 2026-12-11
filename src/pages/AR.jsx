@@ -237,7 +237,7 @@ const AR = () => {
                     </span>
                     <div className="flex-1 mx-3 h-2.5 bg-[#F7F7F7] border border-[#E5E5E5] rounded-full overflow-hidden">
                       <div 
-                        className="h-full bg-[#58CC02] rounded-full transition-all duration-300"
+                        className="h-full bg-[#58CC02] progress-shiny-fill rounded-full transition-all duration-300"
                         style={{ width: `${((currentStep + 1) / steps.length) * 100}%` }}
                       />
                     </div>

@@ -50,7 +50,6 @@ export default function Home() {
       title: 'Materi Pembelajaran',
       desc: `${completedCount}/${totalLessons} bab selesai dipelajari`,
       icon: BookOpen,
-      // badge: 'Rekomendasi',
       color: 'bg-[#58CC02]/15 text-[#46A302]',
     },
     {
@@ -93,10 +92,10 @@ export default function Home() {
         <section className="bg-[#F7F7F7] border-2 border-[#E5E5E5] rounded-3xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <h1 className="text-2xl md:text-3xl font-black text-[#3C3C3C]">
-              Selamat Datang di Islamic Burial AR
+              Yuk, Lanjutkan Perjalanan Belajarmu!
             </h1>
             <p className="text-sm md:text-base text-[#595959]">
-              Pelajari tata cara penguburan jenazah secara bertahap melalui materi, AR 3D, doa, dan kuis.
+              Pelajari setiap tahapan pengurusan jenazah dan tingkatkan pemahamanmu selangkah demi selangkah.
             </p>
           </div>
           <div className="shrink-0 bg-white border-2 border-[#E5E5E5] rounded-2xl px-4 py-2.5 flex items-center gap-2">
@@ -117,7 +116,7 @@ export default function Home() {
               <span className="text-sm font-black text-[#2E6B00]">{progressPercent}%</span>
             </div>
             <div
-              className="w-full h-4 bg-[#F7F7F7] border border-[#E5E5E5] rounded-full overflow-hidden"
+              className="w-full h-4 progress-glass border border-[#E5E5E5] rounded-full overflow-hidden"
               role="progressbar"
               aria-label="Progres belajar"
               aria-valuenow={progressPercent}
@@ -125,7 +124,7 @@ export default function Home() {
               aria-valuemax={100}
             >
               <div
-                className="h-full bg-[#58CC02] rounded-full transition-all duration-300"
+                className="h-full progress-liquid rounded-full transition-all duration-300"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>

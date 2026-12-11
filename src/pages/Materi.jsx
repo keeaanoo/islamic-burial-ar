@@ -6,6 +6,7 @@ import {
   Circle,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   Scan,
   HeartHandshake,
   Trophy,
@@ -153,6 +154,12 @@ export default function Materi() {
     }
   }, [activeLesson])
 
+  useEffect(() => {
+    if (lessonId) {
+      window.scrollTo(0, 0)
+    }
+  }, [lessonId])
+
   const handleToggleComplete = (id) => {
     const updated = toggleLessonCompleted(id)
     setProgress(updated)
@@ -201,7 +208,7 @@ export default function Materi() {
               </span>
             </div>
             <div
-              className="w-full h-3 bg-white border border-[#E5E5E5] rounded-full overflow-hidden"
+              className="w-full h-3.5 progress-glass border border-[#E5E5E5] rounded-full overflow-hidden"
               role="progressbar"
               aria-label="Progres materi"
               aria-valuenow={percent}
@@ -209,7 +216,7 @@ export default function Materi() {
               aria-valuemax={100}
             >
               <div
-                className="h-full bg-[#58CC02] rounded-full transition-all duration-300"
+                className="h-full progress-liquid rounded-full transition-all duration-300"
                 style={{ width: `${percent}%` }}
               />
             </div>
@@ -247,7 +254,7 @@ export default function Materi() {
                     <h2 className="font-extrabold text-base md:text-lg text-[#3C3C3C] truncate">
                       {lesson.title}
                     </h2>
-                    <p className="text-xs text-[#595959] line-clamp-1">{lesson.summary}</p>
+                    {/* <p className="text-xs text-[#595959] line-clamp-1">{lesson.summary}</p> */}
                   </div>
                   <ChevronRight className="w-5 h-5 text-[#595959] shrink-0" />
                 </Link>
@@ -306,14 +313,22 @@ export default function Materi() {
         </div>
 
         {/* Learning Objectives */}
-        <div className="bg-[#58CC02]/10 border-2 border-[#58CC02]/30 rounded-2xl p-5 space-y-2">
-          <h2 className="font-extrabold text-sm text-[#46A302] uppercase tracking-wide">Tujuan Pembelajaran</h2>
-          <ul className="space-y-1.5 text-sm text-[#3C3C3C] list-disc pl-5">
+        <details open className="group rounded-2xl transition-colors open:bg-[#58CC02]/15">
+          <summary className="flex items-center justify-between gap-3 cursor-pointer list-none rounded-xl border-2 border-[#58CC02]/40 border-b-4 bg-[#58CC02]/15 px-4 py-3 text-left transition-colors hover:bg-[#58CC02]/20 active:translate-y-0.5 active:border-b-2">
+            <h2 className="font-extrabold text-sm text-[#46A302] uppercase tracking-wide">
+              Tujuan Pembelajaran
+            </h2>
+            <ChevronDown className="w-5 h-5 text-[#46A302] shrink-0 transition-transform duration-200 group-open:rotate-180" />
+          </summary>
+          <ul className="mt-3 rounded-xl border-2 border-[#46A302]/40 border-b-4 bg-white px-4 py-2 text-sm text-[#3C3C3C]">
             {activeLesson.objectives.map((obj, idx) => (
-              <li key={idx}>{obj}</li>
+              <li key={idx} className="flex items-start gap-2.5 py-2 font-semibold">
+                <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[#46A302]" aria-hidden="true" />
+                <span>{obj}</span>
+              </li>
             ))}
           </ul>
-        </div>
+        </details>
 
         {/* Visual Illustration (Non-AR Fallback) */}
         <LessonIllustration lessonId={activeLesson.id} />
@@ -331,27 +346,40 @@ export default function Materi() {
           ))}
         </div>
 
-        {/* Important Notes */}
-        {activeLesson.importantNotes?.length > 0 && (
-          <div className="bg-[#FFB020]/10 border-2 border-[#FFB020]/40 rounded-2xl p-5 space-y-2">
-            <div className="flex items-center gap-2 text-[#B86E00] font-extrabold text-sm">
-              <AlertCircle className="w-4 h-4" />
-              <span>Catatan Penting</span>
-            </div>
-            <ul className="space-y-1.5 text-sm text-[#3C3C3C] list-disc pl-5">
-              {activeLesson.importantNotes.map((note, idx) => (
-                <li key={idx}>{note}</li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <div className="space-y-2">
+          {/* Important Notes */}
+          {activeLesson.importantNotes?.length > 0 && (
+            <details className="group rounded-2xl transition-colors open:bg-[#FFB020]/15">
+              <summary className="flex items-center justify-between gap-3 cursor-pointer list-none rounded-xl border-2 border-[#FFB020]/40 border-b-4 bg-[#FFB020]/15 px-4 py-3 text-left transition-colors hover:bg-[#FFB020]/20 active:translate-y-0.5 active:border-b-2">
+                <div className="flex items-center gap-2 text-[#B86E00] font-extrabold text-sm">
+                  <AlertCircle className="w-4 h-4" />
+                  <span>Catatan</span>
+                </div>
+                <ChevronDown className="w-5 h-5 text-[#B86E00] shrink-0 transition-transform duration-200 group-open:rotate-180" />
+              </summary>
+              <ul className="mt-3 rounded-xl border-2 border-[#FFB020]/40 border-b-4 bg-white px-4 py-2 text-sm text-[#3C3C3C]">
+                {activeLesson.importantNotes.map((note, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5 py-2 font-semibold">
+                    <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-[#B86E00]" aria-hidden="true" />
+                    <span>{note}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
 
-        {/* Summary */}
-        <div className="bg-[#F7F7F7] border-2 border-[#E5E5E5] rounded-2xl p-5 space-y-1.5">
-          <h3 className="font-extrabold text-sm uppercase tracking-wide text-[#595959]">
-            Ringkasan Bab
-          </h3>
-          <p className="text-sm md:text-base font-semibold text-[#3C3C3C]">{activeLesson.summary}</p>
+          {/* Summary */}
+          <details className="group rounded-2xl transition-colors open:bg-[#F7F7F7]">
+            <summary className="flex items-center justify-between gap-3 cursor-pointer list-none rounded-xl border-2 border-[#E5E5E5] border-b-4 bg-white px-4 py-3 text-left transition-colors hover:bg-[#F7F7F7] active:translate-y-0.5 active:border-b-2">
+              <h3 className="font-extrabold text-sm uppercase tracking-wide text-[#595959]">
+                Ringkasan Bab
+              </h3>
+              <ChevronDown className="w-5 h-5 text-[#595959] shrink-0 transition-transform duration-200 group-open:rotate-180" />
+            </summary>
+            <p className="mt-3 rounded-xl border-2 border-[#E5E5E5] border-b-4 bg-white px-4 py-3 text-sm md:text-base font-semibold text-[#3C3C3C]">
+              {activeLesson.summary}
+            </p>
+          </details>
         </div>
 
         {/* Prev / Next Lesson */}

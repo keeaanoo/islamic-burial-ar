@@ -18,7 +18,7 @@ const guideSteps = [
   {
     icon: Scan,
     title: '3. Arahkan Kamera ke Marker',
-    desc: 'Posisikan marker (targets.mind) pada jarak sekitar 20–40 cm di depan kamera hingga model 3D muncul secara otomatis.',
+    desc: 'Posisikan marker (QR) pada jarak sekitar 20–40 cm di depan kamera hingga model 3D muncul secara otomatis.',
     color: 'bg-[#58CC02]/15 text-[#46A302]',
   },
 ]

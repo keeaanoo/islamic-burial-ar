@@ -51,6 +51,7 @@ export default function Kuis() {
   }, [showExitConfirm])
 
   const startQuiz = (topicId) => {
+    setShowExitConfirm(false)
     let filtered = []
     if (topicId === 'semua') {
       const otherTopics = quizTopics.filter((t) => t.id !== 'semua')
@@ -285,7 +286,7 @@ export default function Kuis() {
               <span>Keluar Kuis</span>
             </button>
           <div
-            className="flex-1 h-4 bg-[#F7F7F7] border border-[#E5E5E5] rounded-full overflow-hidden"
+            className="flex-1 h-4 progress-glass border border-[#E5E5E5] rounded-full overflow-hidden"
             role="progressbar"
             aria-label="Progres kuis"
             aria-valuenow={currentIndex + 1}
@@ -294,7 +295,7 @@ export default function Kuis() {
             aria-valuetext={`${currentIndex + 1} dari ${questions.length}`}
           >
             <div
-              className="h-full bg-[#58CC02] rounded-full transition-all duration-300"
+              className="h-full progress-liquid progress-liquid-green rounded-full transition-all duration-300"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -469,7 +470,10 @@ export default function Kuis() {
               </button>
               <button
                 onClick={() => {
-                  exitDialogRef.current?.close()
+                  if (exitDialogRef.current?.open) {
+                    exitDialogRef.current.close()
+                  }
+                  setShowExitConfirm(false)
                   setSelectedTopic(null)
                 }}
                 className="btn-duo-secondary flex-1 py-2.5 rounded-2xl text-sm font-extrabold text-[#EA2B2B] cursor-pointer"
