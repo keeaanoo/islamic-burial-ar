@@ -4,9 +4,9 @@ import { Home, BookOpen, Scan, HandHeart, Trophy, Bot, ChevronDown, Menu } from 
 import ContrastSettings from './ContrastSettings'
 
 const navItems = [
-  { path: '/home', label: 'Beranda', icon: Home },
+  { path: '/beranda', label: 'Beranda', icon: Home },
   { path: '/materi', label: 'Materi', icon: BookOpen },
-  { path: '/guide', label: 'AR', icon: Scan },
+  { path: '/petunjuk', label: 'AR', icon: Scan },
   { path: '/doa', label: 'Doa & Niat', icon: HandHeart },
   { path: '/kuis', label: 'Kuis', icon: Trophy },
 ]
@@ -54,7 +54,7 @@ export default function Layout({ children, maxWidth = 'max-w-5xl' }) {
       {/* Desktop / Tablet Top Navbar */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-[#E5E5E5]">
         <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-          <Link to="/home" className="flex items-center gap-2.5 font-extrabold text-lg tracking-tight text-[#3C3C3C] whitespace-nowrap shrink-0">
+          <Link to="/beranda" className="flex items-center gap-2.5 font-extrabold text-lg tracking-tight text-[#3C3C3C] whitespace-nowrap shrink-0">
             <img
               src={`${import.meta.env.BASE_URL}logo.svg`}
               alt="Islamic Burial AR"

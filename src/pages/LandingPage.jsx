@@ -71,14 +71,14 @@ export default function LandingPage() {
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <button
-                onClick={() => navigate('/home')}
+                onClick={() => navigate('/beranda')}
                 className="btn-duo-primary px-7 py-3.5 rounded-2xl text-base font-extrabold flex items-center gap-2 cursor-pointer"
               >
                 <span>Mulai Belajar</span>
                 <ChevronRight className="w-5 h-5" />
               </button>
               <button
-                onClick={() => navigate('/guide')}
+                onClick={() => navigate('/petunjuk')}
                 className="btn-duo-secondary px-6 py-3.5 rounded-2xl text-base font-bold cursor-pointer"
               >
                 Lihat Panduan AR

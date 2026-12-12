@@ -52,7 +52,7 @@ export default function Home() {
       color: 'bg-[#58CC02]/15 text-[#46A302]',
     },
     {
-      to: '/guide',
+      to: '/petunjuk',
       title: 'Panduan & WebAR',
       desc: 'Simulasi 3D tata cara penguburan jenazah',
       icon: Scan,

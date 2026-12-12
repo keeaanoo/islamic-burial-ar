@@ -15,10 +15,10 @@ import { ContrastProvider } from './components/ContrastSettings'
 
 const pageTitles = {
   '/': 'Beranda',
-  '/home': 'Beranda',
+  '/beranda': 'Beranda',
   '/ar': 'Simulasi AR',
   '/doa': 'Doa & Niat',
-  '/guide': 'Panduan AR',
+  '/petunjuk': 'Panduan AR',
   '/materi': 'Materi Pembelajaran',
   '/kuis': 'Kuis',
   '/asisten': 'Asisten Belajar',
@@ -52,7 +52,7 @@ const App = () => {
           />
 
           <Route
-            path='/home'
+            path='/beranda'
             element={<Home />}
           />
 
@@ -68,7 +68,7 @@ const App = () => {
 
 
           <Route
-            path='/guide'
+            path='/petunjuk'
             element={<Guide/>}
           />
 

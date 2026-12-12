@@ -37,7 +37,7 @@ export default function Doa() {
               <span>Materi</span>
             </Link>
             <Link
-              to="/home"
+              to="/beranda"
               className="btn-duo-secondary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"
             >
               <Home className="w-4 h-4 text-[#1CB0F6]" />

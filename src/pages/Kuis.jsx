@@ -248,7 +248,7 @@ export default function Kuis() {
               <span>Pelajari Materi Lagi</span>
             </Link>
             <Link
-              to="/home"
+              to="/beranda"
               className="btn-duo-secondary px-5 py-3 rounded-2xl text-sm font-bold flex items-center gap-2"
             >
               <Home className="w-4 h-4 text-[#1CB0F6]" />
@@ -277,14 +277,13 @@ export default function Kuis() {
         <div className="space-y-6">
           {/* Progress Header */}
           <div className="flex items-center gap-3">
-            <button
+            <div
               onClick={() => setShowExitConfirm(true)}
-              className="btn-duo-secondary px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 shrink-0 cursor-pointer"
+              className="px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 shrink-0 cursor-pointer"
               aria-label="Keluar Kuis"
             >
-              <X className="w-4 h-4 text-[#777777]" />
-              <span>Keluar Kuis</span>
-            </button>
+              <X className="w-6 h-6 text-[#777777]" />
+            </div>
           <div
             className="flex-1 h-4 progress-glass border border-[#E5E5E5] rounded-full overflow-hidden"
             role="progressbar"
