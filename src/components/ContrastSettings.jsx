@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Settings, QrCode, X } from 'lucide-react'
 import { clearProgress } from '../lib/progress'
 import qrMarker from '../assets/qr/qr.svg'
@@ -89,11 +90,16 @@ export default function ContrastSettings({ compact = false }) {
     }
   }, [isConfirmingClear])
 
+  const handleCloseQr = () => {
+    setShowQr(false)
+    setIsOpen(true)
+  }
+
   useEffect(() => {
     if (!showQr) return
 
     const handleEscape = (event) => {
-      if (event.key === 'Escape') setShowQr(false)
+      if (event.key === 'Escape') handleCloseQr()
     }
 
     document.addEventListener('keydown', handleEscape)
@@ -299,7 +305,7 @@ export default function ContrastSettings({ compact = false }) {
         </div>
       </dialog>
 
-      {showQr && (
+      {showQr && createPortal(
         <div
           className="fixed inset-0 z-[100] flex h-dvh w-screen items-center justify-center bg-white"
           role="dialog"
@@ -308,7 +314,7 @@ export default function ContrastSettings({ compact = false }) {
         >
           <button
             type="button"
-            onClick={() => setShowQr(false)}
+            onClick={handleCloseQr}
             className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#E5E5E5] border-b-4 bg-white text-[#777777] shadow-sm cursor-pointer transition-all duration-150 hover:bg-[#FFF1F0] hover:border-[#FFB4B4] hover:text-[#EA2B2B] active:border-b-2 active:translate-y-0.5"
             aria-label="Kembali ke pengaturan"
             autoFocus
@@ -320,7 +326,8 @@ export default function ContrastSettings({ compact = false }) {
             alt="QR marker untuk pengalaman Augmented Reality"
             className="h-full w-full object-contain"
           />
-        </div>
+        </div>,
+        document.body
       )}
     </>
   )

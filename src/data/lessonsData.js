@@ -5,7 +5,7 @@ export const lessonsData = [
     title: 'Dasar Syariat, Hukum, dan Kebijakan Penguburan Jenazah',
     duration: '6 menit',
     objectives: [
-      'Memahami hukum menguburkan jenazah seorang Muslim (fardhu kifayah) beserta landasan Al-Qur’an dan As-Sunnah.',
+      'Memahami hukum menguburkan jenazah seorang Muslim beserta landasan Al-Qur’an dan As-Sunnah.',
       'Mengetahui ketentuan waktu pemakaman termasuk tiga waktu terlarang.',
       'Memahami ketentuan lokasi pemakaman jenazah Muslim.',
     ],
