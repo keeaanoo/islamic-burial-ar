@@ -267,7 +267,7 @@ const AR = () => {
   }
 
   return (
-    <main id="main-content" tabIndex="-1" className="relative w-screen h-screen">
+    <main id="main-content" tabIndex="-1" className="relative w-screen h-dvh overflow-hidden">
       <a-scene
         ref={sceneRef}
         mindar-image={`imageTargetSrc: ${targetsMind}; filterMinCF:0.001; filterBeta:0.001; uiScanning:no;`}
@@ -385,7 +385,10 @@ const AR = () => {
       )}
 
       {/* Navigation buttons */}
-      <div className="absolute bottom-6 left-0 right-0 flex justify-center gap-3 px-4 z-50">
+      <div
+        className="absolute left-0 right-0 flex justify-center gap-3 px-4 z-50"
+        style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)' }}
+      >
         {currentStep === -1 ? (
           <button
             onClick={() => setCurrentStep(0)}
