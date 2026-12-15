@@ -1,6 +1,6 @@
 {
-  "name": "Islamic Burial AR",
-  "short_name": "Burial AR",
+  "name": "Dafn AR",
+  "short_name": "Dafn AR",
   "description": "Platform edukasi WebAR Islami untuk mempelajari tata cara penguburan jenazah secara interaktif.",
   "start_url": "/islamic-burial-ar/",
   "scope": "/islamic-burial-ar/",
