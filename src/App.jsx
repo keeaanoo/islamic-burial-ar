@@ -34,7 +34,7 @@ function DocumentTitle() {
   const pageTitle = lesson?.title || pageTitles[pathname] || 'Halaman'
 
   useEffect(() => {
-    document.title = `${pageTitle} | Islamic Burial AR`
+    document.title = `${pageTitle} | Dafn AR`
   }, [pageTitle])
 
   return null

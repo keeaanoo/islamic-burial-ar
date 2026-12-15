@@ -308,7 +308,7 @@ const AR = () => {
           <span>Kembali</span>
         </button>
         <h1 className="text-base md:text-lg font-black tracking-tight text-[#3C3C3C]">
-          Islamic Burial <span className="text-[#58CC02]">AR</span>
+          Dafn <span className="text-[#58CC02]">AR</span>
         </h1>
         <ContrastSettings compact />
       </div>

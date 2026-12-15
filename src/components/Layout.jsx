@@ -57,10 +57,10 @@ export default function Layout({ children, maxWidth = 'max-w-5xl' }) {
           <Link to="/beranda" className="flex items-center gap-2.5 font-extrabold text-lg tracking-tight text-[#3C3C3C] whitespace-nowrap shrink-0">
             <img
               src={`${import.meta.env.BASE_URL}logo.svg`}
-              alt="Islamic Burial AR"
+              alt="Dafn AR"
               className="w-9 h-9 rounded-lg object-contain"
             />
-            <span className="hidden sm:inline">Islamic Burial AR</span>
+            <span className="hidden sm:inline">Dafn AR</span>
           </Link>
 
           {/* Desktop Retractable Dropdown Menu */}

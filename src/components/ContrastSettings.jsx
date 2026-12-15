@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Settings, QrCode, X } from 'lucide-react'
+import { Settings, QrCode, Download, X } from 'lucide-react'
 import { clearProgress } from '../lib/progress'
 import qrMarker from '../assets/qr/qr.svg'
 
@@ -15,6 +15,10 @@ const TEXT_SIZE_LABELS = {
 const ContrastContext = createContext(null)
 
 export function ContrastProvider({ children }) {
+  const [installPrompt, setInstallPrompt] = useState(null)
+  const [isInstalled, setIsInstalled] = useState(
+    () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true
+  )
   const [highContrast, setHighContrast] = useState(
     () => window.localStorage.getItem(STORAGE_KEY) === 'high'
   )
@@ -24,6 +28,24 @@ export function ContrastProvider({ children }) {
       return TEXT_SIZE_LEVELS.includes(savedSize) ? savedSize : 'normal'
     }
   )
+
+  useEffect(() => {
+    const handleBeforeInstallPrompt = (event) => {
+      event.preventDefault()
+      setInstallPrompt(event)
+    }
+    const handleAppInstalled = () => {
+      setInstallPrompt(null)
+      setIsInstalled(true)
+    }
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
+    window.addEventListener('appinstalled', handleAppInstalled)
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
+      window.removeEventListener('appinstalled', handleAppInstalled)
+    }
+  }, [])
 
   useLayoutEffect(() => {
     if (highContrast) {
@@ -46,7 +68,17 @@ export function ContrastProvider({ children }) {
   }, [textSize])
 
   return (
-    <ContrastContext.Provider value={{ highContrast, setHighContrast, textSize, setTextSize }}>
+    <ContrastContext.Provider
+      value={{
+        highContrast,
+        setHighContrast,
+        textSize,
+        setTextSize,
+        installPrompt,
+        setInstallPrompt,
+        isInstalled,
+      }}
+    >
       {children}
     </ContrastContext.Provider>
   )
@@ -58,10 +90,19 @@ export default function ContrastSettings({ compact = false }) {
     throw new Error('ContrastSettings must be rendered inside ContrastProvider')
   }
 
-  const { highContrast, setHighContrast, textSize, setTextSize } = context
+  const {
+    highContrast,
+    setHighContrast,
+    textSize,
+    setTextSize,
+    installPrompt,
+    setInstallPrompt,
+    isInstalled,
+  } = context
   const [isOpen, setIsOpen] = useState(false)
   const [isConfirmingClear, setIsConfirmingClear] = useState(false)
   const [clearMessage, setClearMessage] = useState('')
+  const [installMessage, setInstallMessage] = useState('')
   const [showQr, setShowQr] = useState(false)
   const dialogRef = useRef(null)
   const clearDialogRef = useRef(null)
@@ -109,6 +150,28 @@ export default function ContrastSettings({ compact = false }) {
   const handleShowQr = () => {
     dialogRef.current?.close()
     setShowQr(true)
+  }
+
+  const handleInstall = async () => {
+    if (!installPrompt) {
+      setInstallMessage(
+        'Pemasangan belum tersedia di browser ini. Buka menu browser, lalu pilih “Tambahkan ke layar utama” atau “Install app”.'
+      )
+      return
+    }
+
+    try {
+      setInstallPrompt(null)
+      await installPrompt.prompt()
+      const { outcome } = await installPrompt.userChoice
+      setInstallMessage(
+        outcome === 'accepted'
+          ? 'Permintaan pemasangan diterima.'
+          : 'Pemasangan dibatalkan.'
+      )
+    } catch {
+      setInstallMessage('Pemasangan gagal dimulai. Silakan coba lagi dari menu browser.')
+    }
   }
 
   const handleClearProgress = () => {
@@ -251,6 +314,18 @@ export default function ContrastSettings({ compact = false }) {
             <h3 id="other-settings-title" className="text-sm font-extrabold text-[#595959]">
               Lainnya
             </h3>
+            <button
+              type="button"
+              onClick={handleInstall}
+              disabled={isInstalled}
+              className="btn-duo-secondary flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3 text-left font-bold disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <span>{isInstalled ? 'Aplikasi sudah terpasang' : 'Instal PWA'}</span>
+              <Download className="h-5 w-5 shrink-0 text-[#1CB0F6]" aria-hidden="true" />
+            </button>
+            <p role="status" aria-live="polite" className="text-sm text-[#595959]">
+              {installMessage}
+            </p>
             <button
               type="button"
               onClick={handleShowQr}

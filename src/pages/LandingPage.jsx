@@ -47,10 +47,10 @@ export default function LandingPage() {
           <div className="flex items-center gap-2.5 font-extrabold text-lg">
             <img
               src={`${import.meta.env.BASE_URL}logo.svg`}
-              alt="Islamic Burial AR"
+              alt="Dafn AR"
               className="w-9 h-9 object-contain"
             />
-            <span>Islamic Burial AR</span>
+            <span>Dafn AR</span>
           </div>
           <ContrastSettings compact />
         </div>
@@ -67,7 +67,7 @@ export default function LandingPage() {
               Pelajari Tata Cara Penguburan Jenazah Secara Interaktif
             </h1>
             <p className="text-base md:text-lg text-[#595959] leading-relaxed">
-              Islamic Burial AR menggabungkan materi terstruktur, visualisasi 3D Augmented Reality, kumpulan doa, dan kuis interaktif agar proses belajar lebih jelas dan mudah dipahami.
+              Dafn AR menggabungkan materi terstruktur, visualisasi 3D Augmented Reality, kumpulan doa, dan kuis interaktif agar proses belajar lebih jelas dan mudah dipahami.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <button
